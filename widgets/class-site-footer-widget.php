@@ -40,6 +40,8 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 			array( 'text' => 'Aviso Legal', 'link' => array( 'url' => home_url( '/aviso-legal-2/' ) ) ),
 			array( 'text' => 'Canal Ético', 'link' => array( 'url' => home_url( '/canal-etico/' ) ) ),
 			array( 'text' => 'Trabaja con nosotros', 'link' => array( 'url' => home_url( '/trabaja-con-nosotros/' ) ) ),
+			array( 'text' => 'Preguntas frecuentes', 'link' => array( 'url' => home_url( '/preguntas-frecuentes/' ) ) ),
+			array( 'text' => 'Juego responsable', 'link' => array( 'url' => home_url( '/juego-responsable/' ) ) ),
 		);
 	}
 

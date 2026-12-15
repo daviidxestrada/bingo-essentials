@@ -4,7 +4,7 @@ Tags: elementor, widgets, bingo
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.0.36
+Stable tag: 1.0.37
 License: GPLv2 or later
 
 Widgets esenciales de Elementor para Bingo Las Vegas.
@@ -15,6 +15,10 @@ Bingo Essentials incluye widgets de Elementor para las secciones "Dónde Estamos
 y "Nuestra Historia" de Bingo Las Vegas.
 
 == Changelog ==
+
+= 1.0.37 =
+* Portada: acceso "Ver fotos" en la bienvenida y el bloque de juego responsable enlaza a /juego-responsable/.
+* Pie: "Preguntas frecuentes" y "Juego responsable" en los enlaces por defecto.
 
 = 1.0.36 =
 * Nuevos widgets para páginas informativas: "Galería de fotos" (blv_gallery, con visor a pantalla completa), "Preguntas frecuentes" (blv_faq) y "Secciones de texto" (blv_text_sections).

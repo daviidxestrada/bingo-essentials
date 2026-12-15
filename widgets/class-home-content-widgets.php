@@ -40,6 +40,7 @@ class BLV_Home_Intro_Widget extends Widget_Base {
 			array( 'text' => 'Ver la carta', 'link' => array( 'url' => home_url( '/carta/' ) ) ),
 			array( 'text' => 'Cómo llegar', 'link' => array( 'url' => home_url( '/donde-estamos/' ) ) ),
 			array( 'text' => 'Nuestra historia', 'link' => array( 'url' => home_url( '/nuestra-historia/' ) ) ),
+			array( 'text' => 'Ver fotos', 'link' => array( 'url' => home_url( '/fotos/' ) ) ),
 		);
 	}
 
@@ -156,8 +157,8 @@ class BLV_Home_Info_Widget extends Widget_Base {
 			array(
 				'title'     => 'Juego responsable',
 				'text'      => 'El acceso a la sala está reservado a mayores de 18 años con documento oficial de identidad físico, y no pueden entrar las personas inscritas en el Registro de Interdicciones de Acceso al Juego de la Comunidad de Madrid. Juega con responsabilidad: si necesitas información o ayuda, visita jugarbien.es.',
-				'link_text' => 'jugarbien.es',
-				'link'      => array( 'url' => 'https://www.jugarbien.es/', 'is_external' => 'on' ),
+				'link_text' => 'Más sobre juego responsable',
+				'link'      => array( 'url' => home_url( '/juego-responsable/' ) ),
 			),
 		);
 	}
