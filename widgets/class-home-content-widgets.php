@@ -155,7 +155,7 @@ class BLV_Home_Info_Widget extends Widget_Base {
 			),
 			array(
 				'title'     => 'Juego responsable',
-				'text'      => 'El acceso a la sala está reservado a mayores de 18 años con documento oficial de identidad físico, y no pueden entrar las personas inscritas en el Registro de Interdicciones de Acceso al Juego (RGIAJ). Juega con responsabilidad: si necesitas información o ayuda, visita jugarbien.es.',
+				'text'      => 'El acceso a la sala está reservado a mayores de 18 años con documento oficial de identidad físico, y no pueden entrar las personas inscritas en el Registro de Interdicciones de Acceso al Juego de la Comunidad de Madrid. Juega con responsabilidad: si necesitas información o ayuda, visita jugarbien.es.',
 				'link_text' => 'jugarbien.es',
 				'link'      => array( 'url' => 'https://www.jugarbien.es/', 'is_external' => 'on' ),
 			),

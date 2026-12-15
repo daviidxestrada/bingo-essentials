@@ -1,0 +1,372 @@
+/* =============================================================
+   BINGO LAS VEGAS – PÁGINAS INFORMATIVAS
+   blv_gallery (Fotos), blv_faq (Preguntas frecuentes) y
+   blv_text_sections (Juego responsable).
+   Mismo verde de sala, oro y tipografías que la portada.
+   ============================================================= */
+
+.elementor-widget-blv_gallery,
+.elementor-widget-blv_gallery > .elementor-widget-container,
+.elementor-widget-blv_faq,
+.elementor-widget-blv_faq > .elementor-widget-container,
+.elementor-widget-blv_text_sections,
+.elementor-widget-blv_text_sections > .elementor-widget-container {
+    width: 100%;
+}
+
+.blv-ip,
+.blv-ip *,
+.blv-ip *::before,
+.blv-ip *::after {
+    box-sizing: border-box;
+}
+
+.blv-ip {
+    --blv-ip-gold: var(--blv-gold, #fdb314);
+    --blv-ip-fuchsia: var(--blv-fuchsia, #ce0046);
+    --blv-ip-surface: var(--blv-green-deep, #031400);
+    --blv-ip-line: rgba(253, 179, 20, 0.22);
+    --blv-ip-muted: rgba(255, 255, 255, 0.78);
+    width: 100%;
+    padding: clamp(56px, 7vw, 96px) var(--blv-gutter, clamp(20px, 4vw, 56px));
+    color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+    background: var(--blv-green, #052000);
+}
+
+.blv-ip__inner {
+    max-width: var(--blv-container, 1240px);
+    margin: 0 auto;
+}
+
+.blv-ip__inner--narrow {
+    max-width: 860px;
+}
+
+/* ---- Cabecera ---- */
+
+.blv-ip__head {
+    max-width: 760px;
+    margin: 0 auto clamp(36px, 5vw, 56px);
+    text-align: center;
+}
+
+.blv-ip .blv-ip__eyebrow {
+    margin: 0 0 12px;
+    color: var(--blv-ip-gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.blv-ip .blv-ip__title {
+    margin: 0;
+    color: #ffffff;
+    font-family: 'Libre Bodoni', Georgia, serif;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.blv-ip__rule {
+    display: block;
+    width: 96px;
+    height: 4px;
+    margin: 22px auto 26px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff2a73 0%, var(--blv-ip-fuchsia) 52%, #8e0031 100%);
+}
+
+.blv-ip .blv-ip__lead {
+    margin: 0 0 14px;
+    color: var(--blv-ip-muted);
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    line-height: 1.7;
+}
+
+.blv-ip a {
+    color: var(--blv-ip-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.blv-ip a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.blv-ip a:focus-visible,
+.blv-ip button:focus-visible,
+.blv-ip summary:focus-visible {
+    outline: 2px solid var(--blv-ip-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ---- Grupos y títulos ---- */
+
+.blv-ip__group + .blv-ip__group,
+.blv-ip__section + .blv-ip__section {
+    margin-top: clamp(40px, 5vw, 60px);
+}
+
+.blv-ip .blv-ip__group-title {
+    margin: 0 0 20px;
+    color: #ffffff;
+    font-family: 'Libre Bodoni', Georgia, serif;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+/* ---- Galería ---- */
+
+.blv-ip__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+}
+
+.blv-ip__figure {
+    margin: 0;
+}
+
+.blv-ip .blv-ip__zoom {
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+    aspect-ratio: 4 / 3;
+    background: var(--blv-ip-surface);
+    text-decoration: none;
+}
+
+.blv-ip__photo {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blv-ip__zoom:hover .blv-ip__photo {
+    transform: scale(1.04);
+}
+
+.blv-ip .blv-ip__caption {
+    margin-top: 8px;
+    color: var(--blv-ip-muted);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.blv-ip__lightbox {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #ffffff;
+    background: rgba(2, 13, 0, 0.94);
+}
+
+.blv-ip__lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blv-ip__lightbox::backdrop {
+    background: rgba(2, 13, 0, 0.94);
+}
+
+.blv-ip__lb-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: min(1200px, calc(100vw - 140px));
+    margin: 0;
+}
+
+.blv-ip__lb-figure img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 120px);
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.blv-ip__lb-figure figcaption {
+    font-size: 15px;
+    text-align: center;
+}
+
+.blv-ip__lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(253, 179, 20, 0.6);
+    border-radius: 999px;
+    color: var(--blv-ip-gold);
+    background: rgba(3, 20, 0, 0.7);
+    cursor: pointer;
+}
+
+.blv-ip__lb-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.blv-ip__lb-btn:hover {
+    color: var(--blv-green-ink, #020d00);
+    background: var(--blv-ip-gold);
+}
+
+.blv-ip__lb-close {
+    top: 18px;
+    right: 18px;
+}
+
+.blv-ip__lb-prev {
+    top: 50%;
+    left: 18px;
+    transform: translateY(-50%);
+}
+
+.blv-ip__lb-next {
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+}
+
+/* ---- Preguntas frecuentes ---- */
+
+.blv-ip__qa {
+    border-bottom: 1px solid var(--blv-ip-line);
+}
+
+.blv-ip__group-title + .blv-ip__qa {
+    border-top: 1px solid var(--blv-ip-line);
+}
+
+.blv-ip__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 16px 0;
+    list-style: none;
+    cursor: pointer;
+}
+
+.blv-ip__q::-webkit-details-marker {
+    display: none;
+}
+
+.blv-ip .blv-ip__q h3 {
+    margin: 0;
+    color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.blv-ip__caret {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--blv-ip-gold);
+    transition: transform 0.25s ease;
+}
+
+.blv-ip__qa[open] .blv-ip__caret {
+    transform: rotate(180deg);
+}
+
+.blv-ip__a {
+    padding: 0 36px 20px 0;
+}
+
+/* ---- Texto (respuestas y secciones) ---- */
+
+.blv-ip__a p,
+.blv-ip__body p,
+.blv-ip__a li,
+.blv-ip__body li {
+    color: var(--blv-ip-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.blv-ip__a p,
+.blv-ip__body p {
+    margin: 0 0 12px;
+}
+
+.blv-ip__a ul,
+.blv-ip__body ul {
+    margin: 0 0 14px;
+    padding-left: 1.25em;
+}
+
+.blv-ip__a li,
+.blv-ip__body li {
+    margin: 0 0 8px;
+}
+
+.blv-ip__a li::marker,
+.blv-ip__body li::marker {
+    color: var(--blv-ip-gold);
+}
+
+.blv-ip__a > :last-child,
+.blv-ip__body > :last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+    .blv-ip__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .blv-ip__lb-figure {
+        max-width: calc(100vw - 24px);
+    }
+
+    .blv-ip__lb-prev,
+    .blv-ip__lb-next {
+        top: auto;
+        bottom: 18px;
+        transform: none;
+    }
+
+    .blv-ip__a {
+        padding-right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blv-ip__photo,
+    .blv-ip__caret {
+        transition: none;
+    }
+
+    .blv-ip__zoom:hover .blv-ip__photo {
+        transform: none;
+    }
+}

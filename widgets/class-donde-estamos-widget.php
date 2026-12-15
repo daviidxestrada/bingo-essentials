@@ -168,7 +168,7 @@ Viernes, sábados y festivos: 13:00 – 03:30",
 			'faq_title' => 'Antes de venir',
 			'faq'       => array(
 				array( 'q' => '¿Qué horario tiene Bingo Las Vegas?', 'a' => $hours ),
-				array( 'q' => '¿Qué necesito para entrar?', 'a' => 'Ser mayor de 18 años y presentar un documento oficial de identidad vigente y físico (DNI, NIE o pasaporte). No se permite el acceso a quien figure en el Registro de Interdicciones de Acceso al Juego (RGIAJ).' ),
+				array( 'q' => '¿Qué necesito para entrar?', 'a' => 'Ser mayor de 18 años y presentar un documento oficial de identidad vigente y físico (DNI, NIE o pasaporte). No se permite el acceso a quien figure en el Registro de Interdicciones de Acceso al Juego de la Comunidad de Madrid.' ),
 				array( 'q' => '¿Dónde puedo aparcar?', 'a' => 'En nuestro parking gratuito de la C/ Caunedo, 4, con servicio de aparcacoches y vigilancia durante tu estancia.' ),
 				array( 'q' => '¿Cuál es el metro más cercano?', 'a' => 'Ciudad Lineal, de la línea 5. También paran cerca los autobuses 38, 48 y 70.' ),
 			),
