@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function blv_be_schema_business_data() {
 	$home = trailingslashit( home_url() );
+	$info = blv_be_business_info();
 
 	return array(
 		'home'    => $home,
@@ -29,11 +30,11 @@ function blv_be_schema_business_data() {
 		'lb_id'   => $home . '#localbusiness',
 		'address' => array(
 			'@type'           => 'PostalAddress',
-			'streetAddress'   => 'C/ Hermanos García Noblejas, 17',
-			'postalCode'      => '28037',
-			'addressLocality' => 'Madrid',
-			'addressRegion'   => 'Comunidad de Madrid',
-			'addressCountry'  => 'ES',
+			'streetAddress'   => $info['street'],
+			'postalCode'      => $info['postal_code'],
+			'addressLocality' => $info['locality'],
+			'addressRegion'   => $info['region'],
+			'addressCountry'  => $info['country'],
 		),
 	);
 }
@@ -44,9 +45,20 @@ function blv_be_schema_business_data() {
  * @return array
  */
 function blv_be_schema_local_business() {
-	$d = blv_be_schema_business_data();
+	$d    = blv_be_schema_business_data();
+	$info = blv_be_business_info();
 
-	return array(
+	$hours = array();
+	foreach ( $info['hours'] as $h ) {
+		$hours[] = array(
+			'@type'     => 'OpeningHoursSpecification',
+			'dayOfWeek' => $h['days'],
+			'opens'     => $h['opens'],
+			'closes'    => $h['closes'],
+		);
+	}
+
+	$node = array(
 		'@type'                     => 'EntertainmentBusiness',
 		'@id'                       => $d['lb_id'],
 		'name'                      => 'Bingo Las Vegas',
@@ -62,21 +74,8 @@ function blv_be_schema_local_business() {
 			'latitude'  => 40.43556,
 			'longitude' => -3.63604,
 		),
-		'hasMap'                    => 'https://maps.google.com/?q=Bingo+Las+Vegas+Calle+Hermanos+Garcia+Noblejas+17+Madrid',
-		'openingHoursSpecification' => array(
-			array(
-				'@type'     => 'OpeningHoursSpecification',
-				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday' ),
-				'opens'     => '13:00',
-				'closes'    => '03:00',
-			),
-			array(
-				'@type'     => 'OpeningHoursSpecification',
-				'dayOfWeek' => array( 'Friday', 'Saturday' ),
-				'opens'     => '13:00',
-				'closes'    => '03:30',
-			),
-		),
+		'hasMap'                    => $info['maps_url'],
+		'openingHoursSpecification' => $hours,
 		'amenityFeature'            => array(
 			array(
 				'@type' => 'LocationFeatureSpecification',
@@ -101,6 +100,12 @@ function blv_be_schema_local_business() {
 			'https://www.youtube.com/@bingolasvegas1248',
 		),
 	);
+
+	if ( '' !== $info['phone'] ) {
+		$node['telephone'] = $info['phone'];
+	}
+
+	return $node;
 }
 
 /**

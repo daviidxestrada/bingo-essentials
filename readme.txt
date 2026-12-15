@@ -4,7 +4,7 @@ Tags: elementor, widgets, bingo
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.0.31
+Stable tag: 1.0.32
 License: GPLv2 or later
 
 Widgets esenciales de Elementor para Bingo Las Vegas.
@@ -15,6 +15,12 @@ Bingo Essentials incluye widgets de Elementor para las secciones "Dónde Estamos
 y "Nuestra Historia" de Bingo Las Vegas.
 
 == Changelog ==
+
+= 1.0.32 =
+* Datos del negocio (dirección, horario, parking) en un solo sitio, includes/business-info.php, compartidos por el pie, la portada y los datos estructurados.
+* Pie de página: nueva franja "Visítanos" con dirección, horario, parking y enlace a Cómo llegar, en todas las páginas.
+* Portada: franja al pie del vídeo con dirección, horario, parking y +18, visible sin hacer scroll.
+* Dónde Estamos: guía "Cómo llegar" (metro, autobús y coche) y preguntas "Antes de venir".
 
 = 1.0.31 =
 * SEO: redirecciones 301 de 128 páginas de la web antigua (menús, prensa, famosos, sorteos...) a la página actual más parecida. Solo actúan sobre peticiones que dan 404.

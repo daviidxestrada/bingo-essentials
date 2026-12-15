@@ -2,6 +2,7 @@
    BINGO LAS VEGAS – WIDGET "PIE DE PÁGINA"
    Tres franjas sobre el verde de sala:
      1. Juego responsable (sello +18)
+     1b. Visítanos (dirección · horario · parking)
      2. Logo · enlaces legales · redes
      3. Copyright · créditos
    ============================================================= */
@@ -105,6 +106,96 @@ a.blv-ft__rg-inner:hover .blv-ft__rg-text {
     font-weight: 700;
     line-height: 1.45;
     transition: color 0.25s ease;
+}
+
+/* ---- 1b. Visítanos ---- */
+
+.blv-ft__visit {
+    position: relative;
+    padding: clamp(26px, 3vw, 36px) var(--blv-ft-pad);
+}
+
+.blv-ft__visit::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(253, 179, 20, 0) 0%, rgba(253, 179, 20, 0.35) 50%, rgba(253, 179, 20, 0) 100%);
+    pointer-events: none;
+}
+
+.blv-ft__visit-inner {
+    display: grid;
+    grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto;
+    align-items: start;
+    column-gap: clamp(20px, 3vw, 40px);
+    row-gap: 18px;
+    max-width: var(--blv-container, 1240px);
+    margin: 0 auto;
+}
+
+.blv-ft .blv-ft__visit-title {
+    color: var(--blv-ft-gold);
+    font-family: 'Libre Bodoni', Georgia, serif;
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.blv-ft .blv-ft__visit-item {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    color: var(--blv-ft-muted);
+    font-size: 14px;
+    font-style: normal;
+    line-height: 1.55;
+}
+
+.blv-ft__visit-item strong {
+    color: var(--blv-ft-white);
+    font-weight: 700;
+}
+
+.blv-ft__visit-ico {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    color: var(--blv-ft-gold);
+}
+
+.blv-ft .blv-ft__visit-tel {
+    color: var(--blv-ft-white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.blv-ft .blv-ft__visit-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid rgba(253, 179, 20, 0.6);
+    border-radius: 999px;
+    color: var(--blv-ft-gold);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.blv-ft .blv-ft__visit-cta:hover {
+    background: var(--blv-ft-gold);
+    color: var(--blv-ft-ink);
+}
+
+.blv-ft__visit-arrow {
+    width: 16px;
+    height: 16px;
 }
 
 /* ---- 2. Logo · enlaces · redes ---- */
@@ -299,6 +390,19 @@ a.blv-ft__rg-inner:hover .blv-ft__rg-text {
 
 /* ---- Tablet: todo apilado y centrado ---- */
 @media (max-width: 1024px) {
+    .blv-ft__visit-inner {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .blv-ft .blv-ft__visit-title {
+        grid-column: 1 / -1;
+    }
+
+    .blv-ft .blv-ft__visit-cta {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
     .blv-ft__main-inner {
         grid-template-columns: minmax(0, 1fr);
         justify-items: center;
@@ -324,6 +428,17 @@ a.blv-ft__rg-inner:hover .blv-ft__rg-text {
 
 /* ---- Móvil: enlaces en dos columnas, fáciles de pulsar ---- */
 @media (max-width: 600px) {
+    .blv-ft__visit-inner {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 14px;
+    }
+
+    .blv-ft .blv-ft__visit-cta {
+        justify-self: stretch;
+        justify-content: center;
+        min-height: 48px;
+    }
+
     .blv-ft__rg-inner {
         justify-content: flex-start;
         text-align: left;

@@ -170,6 +170,38 @@ abstract class BLV_Hero_Base_Widget extends Widget_Base {
 			)
 		);
 		$this->end_controls_section();
+
+		// ---- Datos de visita (solo portada) ----
+		if ( 'home' === $this->variant() ) {
+			$this->start_controls_section( 'section_info', array( 'label' => esc_html__( 'Datos de visita', 'bingo-essentials' ) ) );
+			$this->add_control(
+				'show_info',
+				array(
+					'label'        => esc_html__( 'Franja con dirección, horario y parking', 'bingo-essentials' ),
+					'type'         => Controls_Manager::SWITCHER,
+					'label_on'     => esc_html__( 'Sí', 'bingo-essentials' ),
+					'label_off'    => esc_html__( 'No', 'bingo-essentials' ),
+					'return_value' => 'yes',
+					'default'      => 'yes',
+					'description'  => esc_html__( 'Se pinta al pie del vídeo. Los datos son los mismos que usa Google (includes/business-info.php del plugin).', 'bingo-essentials' ),
+				)
+			);
+			$this->end_controls_section();
+		}
+	}
+
+	/**
+	 * Franja con dirección, horario, parking y +18 al pie del vídeo.
+	 */
+	private function render_info() {
+		$info = blv_be_business_info();
+
+		echo '<div class="blv-vh__info"><ul class="blv-vh__info-list">';
+		echo '<li><a class="blv-vh__info-link" href="' . esc_url( home_url( '/donde-estamos/' ) ) . '">' . blv_be_icon( 'map-pin', 'blv-vh__info-ico' ) . '<span>' . esc_html( $info['street'] . ' · ' . $info['locality'] ) . '</span></a></li>';
+		echo '<li>' . blv_be_icon( 'clock', 'blv-vh__info-ico' ) . '<span>' . esc_html( implode( ' · ', blv_be_business_hours_lines( true ) ) ) . '</span></li>';
+		echo '<li>' . blv_be_icon( 'car-profile', 'blv-vh__info-ico' ) . '<span>' . esc_html( $info['parking'] ) . '</span></li>';
+		echo '<li><span class="blv-vh__info-badge">+18</span></li>';
+		echo '</ul></div>';
 	}
 
 	private function vimeo_id( $url ) {
@@ -192,8 +224,9 @@ abstract class BLV_Hero_Base_Widget extends Widget_Base {
 		$size     = 'page' === $variant && 'lg' === ( $s['size'] ?? 'xl' ) ? 'lg' : 'xl';
 
 		$stack    = 'page' === $variant && 'yes' === ( $s['stack_mobile'] ?? '' ) ? ' blv-vh--stack-m' : '';
+		$info     = 'home' === $variant && 'yes' === ( $s['show_info'] ?? 'yes' );
 
-		echo '<section class="blv-vh blv-vh--' . esc_attr( $variant ) . ' blv-vh--' . esc_attr( $align ) . ' blv-vh--' . esc_attr( $size ) . $stack . '" data-blv-vh>';
+		echo '<section class="blv-vh blv-vh--' . esc_attr( $variant ) . ' blv-vh--' . esc_attr( $align ) . ' blv-vh--' . esc_attr( $size ) . $stack . ( $info ? ' blv-vh--has-info' : '' ) . '" data-blv-vh>';
 
 		echo '<div class="blv-vh__media" aria-hidden="true">';
 		if ( $poster ) {
@@ -226,6 +259,10 @@ abstract class BLV_Hero_Base_Widget extends Widget_Base {
 			echo '<a class="blv-vh__button" href="' . esc_url( $btn['url'] ) . '"' . ( ! empty( $btn['is_external'] ) ? ' target="_blank" rel="noopener"' : '' ) . '>' . esc_html( $btn_text ) . '</a>';
 		}
 		echo '</div>';
+
+		if ( $info ) {
+			$this->render_info();
+		}
 
 		echo '</section>';
 

@@ -3,7 +3,8 @@
  * Widget de Elementor: Bingo Las Vegas – Dónde Estamos.
  *
  * Genera la sección "Dónde Estamos" con dos bloques fijos
- * (Sala + Aparcamiento). El DISEÑO (colores, iconos, orden,
+ * (Sala + Aparcamiento) y una guía "Cómo llegar" con preguntas
+ * frecuentes sobre la visita. El DISEÑO (colores, iconos, orden,
  * estilos) está bloqueado: el cliente SOLO puede editar los
  * TEXTOS de cada apartado desde el panel de Elementor.
  */
@@ -57,6 +58,7 @@ class BLV_BE_Donde_Estamos_Widget extends Widget_Base {
 			'car-profile'      => 'M240,112H211.31L168,68.69A15.86,15.86,0,0,0,156.69,64H44.28A16,16,0,0,0,31,71.12L1.34,115.56A8.07,8.07,0,0,0,0,120v48a16,16,0,0,0,16,16H33a32,32,0,0,0,62,0h66a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V128A16,16,0,0,0,240,112ZM44.28,80H156.69l32,32H23ZM64,192a16,16,0,1,1,16-16A16,16,0,0,1,64,192Zm128,0a16,16,0,1,1,16-16A16,16,0,0,1,192,192Z',
 			'key'              => 'M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z',
 			'shield-check'     => 'M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z',
+			'caret-down'       => 'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',
 			'navigation-arrow' => 'M238.7,102.46,62.81,37.21l-.25-.09A20,20,0,0,0,37.12,62.56l.09.25L102.46,238.7A20,20,0,0,0,121.3,252h.35a20,20,0,0,0,18.77-14.12l.09-.29,21.23-75.85,75.85-21.23.29-.09a20,20,0,0,0,.82-38Zm-89.93,38a12,12,0,0,0-8.32,8.32l-19.68,70.29L62.8,62.8l156.26,58Z',
 		);
 		if ( empty( $key ) || ! isset( $paths[ $key ] ) ) {
@@ -142,6 +144,71 @@ Viernes, sábados y festivos: 13:00 – 03:30",
 			),
 			false
 		);
+
+		$this->register_guide_controls();
+	}
+
+	/**
+	 * Textos por defecto de la guía "Cómo llegar".
+	 *
+	 * Solo datos que la web ya publica. Teléfono y horario de domingo se
+	 * añadirán cuando estén confirmados.
+	 */
+	private function guide_defaults() {
+		$hours = implode( '. ', blv_be_business_hours_lines() ) . '.';
+
+		return array(
+			'title'     => 'Cómo llegar a Bingo Las Vegas',
+			'intro'     => 'Estamos en la calle Hermanos García Noblejas, 17 (28037 Madrid), en la zona de Ciudad Lineal y San Blas, al este de la ciudad. Puedes venir en metro, en autobús o en coche: el parking con aparcacoches es gratuito.',
+			'ways'      => array(
+				array( 'way_title' => 'En metro', 'way_text' => 'Línea 5, estación Ciudad Lineal. Desde el centro (Callao, Gran Vía u Ópera) se llega en la misma línea, sin transbordos.' ),
+				array( 'way_title' => 'En autobús', 'way_text' => 'Líneas 38, 48 y 70.' ),
+				array( 'way_title' => 'En coche', 'way_text' => 'Parking gratuito con aparcacoches en C/ Caunedo, 4: deja el coche en la puerta y nuestro equipo se encarga de aparcarlo.' ),
+			),
+			'faq_title' => 'Antes de venir',
+			'faq'       => array(
+				array( 'q' => '¿Qué horario tiene Bingo Las Vegas?', 'a' => $hours ),
+				array( 'q' => '¿Qué necesito para entrar?', 'a' => 'Ser mayor de 18 años y presentar un documento oficial de identidad vigente y físico (DNI, NIE o pasaporte). No se permite el acceso a quien figure en el Registro de Interdicciones de Acceso al Juego (RGIAJ).' ),
+				array( 'q' => '¿Dónde puedo aparcar?', 'a' => 'En nuestro parking gratuito de la C/ Caunedo, 4, con servicio de aparcacoches y vigilancia durante tu estancia.' ),
+				array( 'q' => '¿Cuál es el metro más cercano?', 'a' => 'Ciudad Lineal, de la línea 5. También paran cerca los autobuses 38, 48 y 70.' ),
+			),
+		);
+	}
+
+	/**
+	 * Controles de la guía "Cómo llegar" (solo textos).
+	 */
+	private function register_guide_controls() {
+		$d = $this->guide_defaults();
+
+		$this->start_controls_section( 'guide_section', array( 'label' => esc_html__( 'Cómo llegar y preguntas', 'bingo-donde-estamos' ), 'tab' => Controls_Manager::TAB_CONTENT ) );
+
+		$this->add_control(
+			'guide_show',
+			array(
+				'label'        => esc_html__( 'Mostrar', 'bingo-donde-estamos' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Sí', 'bingo-donde-estamos' ),
+				'label_off'    => esc_html__( 'No', 'bingo-donde-estamos' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			)
+		);
+		$this->add_control( 'guide_title', array( 'label' => esc_html__( 'Título', 'bingo-donde-estamos' ), 'type' => Controls_Manager::TEXT, 'default' => $d['title'], 'label_block' => true, 'condition' => array( 'guide_show' => 'yes' ) ) );
+		$this->add_control( 'guide_intro', array( 'label' => esc_html__( 'Introducción', 'bingo-donde-estamos' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 4, 'default' => $d['intro'], 'condition' => array( 'guide_show' => 'yes' ) ) );
+
+		$ways = new \Elementor\Repeater();
+		$ways->add_control( 'way_title', array( 'label' => esc_html__( 'Título', 'bingo-donde-estamos' ), 'type' => Controls_Manager::TEXT, 'default' => '', 'label_block' => true ) );
+		$ways->add_control( 'way_text', array( 'label' => esc_html__( 'Texto', 'bingo-donde-estamos' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3, 'default' => '' ) );
+		$this->add_control( 'guide_ways', array( 'label' => esc_html__( 'Formas de llegar', 'bingo-donde-estamos' ), 'type' => Controls_Manager::REPEATER, 'fields' => $ways->get_controls(), 'title_field' => '{{{ way_title }}}', 'default' => $d['ways'], 'condition' => array( 'guide_show' => 'yes' ) ) );
+
+		$this->add_control( 'guide_faq_title', array( 'label' => esc_html__( 'Título de las preguntas', 'bingo-donde-estamos' ), 'type' => Controls_Manager::TEXT, 'default' => $d['faq_title'], 'label_block' => true, 'separator' => 'before', 'condition' => array( 'guide_show' => 'yes' ) ) );
+		$faq = new \Elementor\Repeater();
+		$faq->add_control( 'q', array( 'label' => esc_html__( 'Pregunta', 'bingo-donde-estamos' ), 'type' => Controls_Manager::TEXT, 'default' => '', 'label_block' => true ) );
+		$faq->add_control( 'a', array( 'label' => esc_html__( 'Respuesta', 'bingo-donde-estamos' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 4, 'default' => '' ) );
+		$this->add_control( 'guide_faq', array( 'label' => esc_html__( 'Preguntas', 'bingo-donde-estamos' ), 'type' => Controls_Manager::REPEATER, 'fields' => $faq->get_controls(), 'title_field' => '{{{ q }}}', 'default' => $d['faq'], 'condition' => array( 'guide_show' => 'yes' ) ) );
+
+		$this->end_controls_section();
 	}
 
 	/**
@@ -482,6 +549,63 @@ Viernes, sábados y festivos: 13:00 – 03:30",
 		echo '</section>';
 	}
 
+	/**
+	 * Guía "Cómo llegar" + preguntas frecuentes.
+	 */
+	private function render_guide( $s ) {
+		$title = trim( (string) ( $s['guide_title'] ?? '' ) );
+		$intro = trim( (string) ( $s['guide_intro'] ?? '' ) );
+		$ways  = array_filter( (array) ( $s['guide_ways'] ?? array() ), function ( $w ) { return '' !== trim( (string) ( $w['way_title'] ?? '' ) . ( $w['way_text'] ?? '' ) ); } );
+		$faq   = array_values( array_filter( (array) ( $s['guide_faq'] ?? array() ), function ( $f ) { return '' !== trim( (string) ( $f['q'] ?? '' ) ) && '' !== trim( (string) ( $f['a'] ?? '' ) ); } ) );
+
+		if ( '' === $title && '' === $intro && ! $ways && ! $faq ) {
+			return;
+		}
+
+		echo '<div class="section-divider"></div>';
+		echo '<section class="location-guide"><div class="guide-container">';
+
+		echo '<div class="guide-how blv-reveal">';
+		if ( '' !== $title ) {
+			echo '<h2 class="guide-title">' . esc_html( $title ) . '</h2>';
+		}
+		if ( '' !== $intro ) {
+			echo '<p class="guide-intro">' . esc_html( $intro ) . '</p>';
+		}
+		if ( $ways ) {
+			echo '<ul class="guide-ways">';
+			foreach ( $ways as $w ) {
+				echo '<li>';
+				if ( '' !== trim( (string) ( $w['way_title'] ?? '' ) ) ) {
+					echo '<h3 class="guide-way-title">' . esc_html( $w['way_title'] ) . '</h3>';
+				}
+				if ( '' !== trim( (string) ( $w['way_text'] ?? '' ) ) ) {
+					echo '<p>' . esc_html( $w['way_text'] ) . '</p>';
+				}
+				echo '</li>';
+			}
+			echo '</ul>';
+		}
+		echo '</div>';
+
+		if ( $faq ) {
+			echo '<div class="guide-faq blv-reveal">';
+			$faq_title = trim( (string) ( $s['guide_faq_title'] ?? '' ) );
+			if ( '' !== $faq_title ) {
+				echo '<h2 class="guide-title">' . esc_html( $faq_title ) . '</h2>';
+			}
+			foreach ( $faq as $i => $f ) {
+				echo '<details class="guide-q"' . ( 0 === $i ? ' open' : '' ) . '>';
+				echo '<summary><h3>' . esc_html( $f['q'] ) . '</h3>' . $this->icon( 'caret-down' ) . '</summary>';
+				echo '<p>' . esc_html( $f['a'] ) . '</p>';
+				echo '</details>';
+			}
+			echo '</div>';
+		}
+
+		echo '</div></section>';
+	}
+
 	protected function render() {
 		$s      = $this->get_settings_for_display();
 		$design = $this->block_design();
@@ -489,6 +613,9 @@ Viernes, sábados y festivos: 13:00 – 03:30",
 		echo '<div class="blv-widget" data-blv-anim="pending">';
 		$this->render_block( 'b1', $s, $design['b1'], false );
 		$this->render_block( 'b2', $s, $design['b2'], true );
+		if ( 'yes' === ( $s['guide_show'] ?? 'yes' ) ) {
+			$this->render_guide( $s );
+		}
 		echo '</div>';
 	}
 }

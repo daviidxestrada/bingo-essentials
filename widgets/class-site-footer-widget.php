@@ -2,8 +2,9 @@
 /**
  * Widget "Pie de página" de Bingo Las Vegas.
  *
- * Todo el footer en un solo widget: franja de juego responsable, logo,
- * enlaces legales, redes, copyright (con año automático) y créditos.
+ * Todo el footer en un solo widget: franja de juego responsable, datos de
+ * visita (dirección, horario y parking), logo, enlaces legales, redes,
+ * copyright (con año automático) y créditos.
  * Mismo sistema visual que el widget de cabecera.
  */
 
@@ -79,6 +80,15 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 		$this->add_control( 'rg_badge', array( 'label' => esc_html__( 'Sello', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => '+18', 'condition' => array( 'show_rg' => 'yes' ) ) );
 		$this->add_control( 'rg_text', array( 'label' => esc_html__( 'Mensaje', 'bingo-essentials' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2, 'default' => 'Juega con responsabilidad, solo si puedes y eres mayor de 18 años', 'condition' => array( 'show_rg' => 'yes' ) ) );
 		$this->add_control( 'rg_link', array( 'label' => esc_html__( 'Enlace (opcional)', 'bingo-essentials' ), 'type' => Controls_Manager::URL, 'placeholder' => 'https://www.jugarbien.es/', 'condition' => array( 'show_rg' => 'yes' ) ) );
+		$this->end_controls_section();
+
+		// ---- Visítanos (datos de includes/business-info.php) ----
+		$this->start_controls_section( 'section_visit', array( 'label' => esc_html__( 'Visítanos', 'bingo-essentials' ) ) );
+		$this->switcher( 'show_visit', esc_html__( 'Mostrar dirección, horario y parking', 'bingo-essentials' ) );
+		$this->add_control( 'visit_title', array( 'label' => esc_html__( 'Título', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Visítanos', 'condition' => array( 'show_visit' => 'yes' ) ) );
+		$this->add_control( 'visit_cta', array( 'label' => esc_html__( 'Texto del enlace', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Cómo llegar', 'condition' => array( 'show_visit' => 'yes' ) ) );
+		$this->add_control( 'visit_link', array( 'label' => esc_html__( 'Enlace', 'bingo-essentials' ), 'type' => Controls_Manager::URL, 'default' => array( 'url' => home_url( '/donde-estamos/' ) ), 'condition' => array( 'show_visit' => 'yes' ) ) );
+		$this->add_control( 'visit_note', array( 'type' => Controls_Manager::RAW_HTML, 'raw' => esc_html__( 'La dirección, el horario y el parking son los mismos que usa Google (includes/business-info.php del plugin).', 'bingo-essentials' ), 'content_classes' => 'elementor-descriptor', 'condition' => array( 'show_visit' => 'yes' ) ) );
 		$this->end_controls_section();
 
 		// ---- Logo ----
@@ -216,6 +226,29 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 		return $links;
 	}
 
+	private function render_visit( $s ) {
+		$info  = blv_be_business_info();
+		$title = trim( (string) ( $s['visit_title'] ?? 'Visítanos' ) );
+		$cta   = trim( (string) ( $s['visit_cta'] ?? 'Cómo llegar' ) );
+		$link  = ! empty( $s['visit_link']['url'] ) ? $s['visit_link'] : array( 'url' => home_url( '/donde-estamos/' ) );
+		$tel   = blv_be_business_tel_href();
+
+		echo '<div class="blv-ft__visit"><div class="blv-ft__visit-inner">';
+		if ( '' !== $title ) {
+			echo '<p class="blv-ft__visit-title">' . esc_html( $title ) . '</p>';
+		}
+		echo '<address class="blv-ft__visit-item">' . blv_be_icon( 'map-pin', 'blv-ft__visit-ico' ) . '<span><strong>' . esc_html( $info['name'] ) . '</strong><br>' . esc_html( $info['street'] ) . '<br>' . esc_html( $info['postal_code'] . ' ' . $info['locality'] ) . '</span></address>';
+		echo '<p class="blv-ft__visit-item">' . blv_be_icon( 'clock', 'blv-ft__visit-ico' ) . '<span>' . implode( '<br>', array_map( 'esc_html', blv_be_business_hours_lines() ) ) . '</span></p>';
+		echo '<p class="blv-ft__visit-item">' . blv_be_icon( 'car-profile', 'blv-ft__visit-ico' ) . '<span>' . esc_html( $info['parking'] ) . '<br>' . esc_html( $info['parking_at'] ) . '</span></p>';
+		if ( '' !== $tel ) {
+			echo '<p class="blv-ft__visit-item"><a class="blv-ft__visit-tel" href="' . esc_attr( $tel ) . '">' . esc_html( $info['phone'] ) . '</a></p>';
+		}
+		if ( '' !== $cta ) {
+			echo '<a class="blv-ft__visit-cta"' . $this->link_attrs( $link ) . '>' . esc_html( $cta ) . blv_be_icon( 'arrow-right', 'blv-ft__visit-arrow' ) . '</a>';
+		}
+		echo '</div></div>';
+	}
+
 	protected function render() {
 		$s     = $this->get_settings_for_display();
 		$links = $this->footer_links( $s );
@@ -233,6 +266,11 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 			echo '<span class="blv-ft__rg-text">' . esc_html( $s['rg_text'] ) . '</span>';
 			echo $has_link ? '</a>' : '</p>';
 			echo '</div>';
+		}
+
+		// Visítanos: dirección, horario y parking.
+		if ( 'yes' === ( $s['show_visit'] ?? 'yes' ) ) {
+			$this->render_visit( $s );
 		}
 
 		// Logo, enlaces y redes.

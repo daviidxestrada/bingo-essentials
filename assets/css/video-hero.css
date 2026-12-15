@@ -498,6 +498,112 @@
     }
 }
 
+/* =============================================================
+   FRANJA DE DATOS DE VISITA (portada): dirección, horario,
+   parking y +18 al pie del vídeo, visible sin hacer scroll.
+   ============================================================= */
+
+.blv-vh--has-info {
+    padding-bottom: clamp(120px, 14vh, 150px);
+}
+
+.blv-vh__info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 14px var(--blv-gutter, 20px);
+    background: rgb(3 20 0 / 78%);
+    border-top: 1px solid rgb(253 179 20 / 35%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.blv-vh .blv-vh__info-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 28px;
+    max-width: var(--blv-container, 1240px);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    color: rgb(255 255 255 / 90%);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.blv-vh__info-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.blv-vh .blv-vh__info-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.blv-vh .blv-vh__info-link:hover,
+.blv-vh .blv-vh__info-link:focus-visible {
+    color: var(--blv-vh-gold);
+}
+
+.blv-vh__info-ico {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--blv-vh-gold);
+}
+
+.blv-vh__info-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--blv-vh-gold);
+    border-radius: 50%;
+    color: var(--blv-vh-gold);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+@media (max-width: 767px) {
+    .blv-vh--has-info {
+        padding-bottom: 150px;
+    }
+
+    .blv-vh__info {
+        padding: 12px var(--blv-gutter, 20px);
+    }
+
+    .blv-vh .blv-vh__info-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 13px;
+    }
+
+    .blv-vh__info-list li:last-child {
+        position: absolute;
+        right: var(--blv-gutter, 20px);
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
 /* Reducir movimiento: sin trazos ni desplazamientos, solo un fundido. */
 @media (prefers-reduced-motion: reduce) {
     .blv-vh__copy {
