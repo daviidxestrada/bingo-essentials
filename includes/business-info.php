@@ -59,7 +59,9 @@ function blv_be_business_info() {
 
 /**
  * Líneas de horario listas para mostrar. El tramo de horas lleva espacios
- * no separables para que "13:00 – 03:30" nunca se parta en dos líneas.
+ * no separables y un "word joiner" (U+2060) tras la raya, porque el
+ * navegador permite cortar después de "–": así "13:00 – 03:30" nunca se
+ * parte en dos líneas.
  *
  * @param bool $short Formato corto ("L–J 13:00–03:00").
  * @return string[]
@@ -68,8 +70,8 @@ function blv_be_business_hours_lines( $short = false ) {
 	$lines = array();
 	foreach ( blv_be_business_info()['hours'] as $h ) {
 		$lines[] = $short
-			? $h['short'] . ' ' . $h['opens'] . '–' . $h['closes']
-			: $h['label'] . ': ' . $h['opens'] . "\u{00A0}–\u{00A0}" . $h['closes'];
+			? $h['short'] . ' ' . $h['opens'] . "–\u{2060}" . $h['closes']
+			: $h['label'] . ': ' . $h['opens'] . "\u{00A0}–\u{2060}\u{00A0}" . $h['closes'];
 	}
 	return $lines;
 }
