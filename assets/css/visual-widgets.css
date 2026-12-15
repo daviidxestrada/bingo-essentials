@@ -1240,3 +1240,179 @@ body.blv26-premios-lightbox-open {
     outline: 3px solid #fdb314 !important;
     outline-offset: 3px !important;
 }
+
+/* =============================================================
+   CARTA EN TEXTO (bajo el visor de PDF)
+   ============================================================= */
+
+.blv26menu {
+    display: grid !important;
+    gap: 14px !important;
+    padding-top: 10px !important;
+}
+
+.blv26pdf-widget .blv26menu-title {
+    margin-bottom: 6px !important;
+    color: var(--blv26pdf-ink) !important;
+    font-family: var(--blv26pdf-display) !important;
+    font-size: clamp(26px, 2.6vw, 36px) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+}
+
+.blv26menu-block {
+    border: 1px solid var(--blv26pdf-line) !important;
+    border-radius: 8px !important;
+    background: #fbf8f1 !important;
+}
+
+.blv26menu-summary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    min-height: 60px !important;
+    padding: 14px 22px !important;
+    color: var(--blv26pdf-green) !important;
+    font-family: var(--blv26pdf-body) !important;
+    font-size: clamp(16px, 1.3vw, 18px) !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    list-style: none !important;
+    cursor: pointer !important;
+}
+
+.blv26menu-summary::-webkit-details-marker {
+    display: none !important;
+}
+
+.blv26menu-summary:focus-visible {
+    outline: 2px solid var(--blv26pdf-fuchsia) !important;
+    outline-offset: 2px !important;
+    border-radius: 8px !important;
+}
+
+.blv26menu-caret {
+    width: 20px !important;
+    height: 20px !important;
+    flex: none !important;
+    color: var(--blv26pdf-fuchsia) !important;
+    transition: transform 0.25s ease !important;
+}
+
+.blv26menu-block[open] .blv26menu-caret {
+    transform: rotate(180deg) !important;
+}
+
+.blv26menu-grid {
+    columns: 2 !important;
+    column-gap: 48px !important;
+    padding: 10px 22px 28px !important;
+}
+
+.blv26menu-sec {
+    break-inside: avoid !important;
+    margin-bottom: 34px !important;
+}
+
+.blv26menu-sec:last-child {
+    margin-bottom: 0 !important;
+}
+
+.blv26pdf-widget .blv26menu-sec-title {
+    margin-bottom: 10px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 2px solid var(--blv26pdf-fuchsia) !important;
+    color: var(--blv26pdf-ink) !important;
+    font-family: var(--blv26pdf-display) !important;
+    font-size: clamp(20px, 1.8vw, 24px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+.blv26pdf-widget .blv26menu-sec-note {
+    margin-bottom: 8px !important;
+    color: var(--blv26pdf-muted) !important;
+    font-family: var(--blv26pdf-body) !important;
+    font-size: 14px !important;
+    font-style: italic !important;
+}
+
+.blv26menu-list {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.blv26menu-item {
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    border-bottom: 1px solid var(--blv26pdf-line) !important;
+}
+
+.blv26menu-item:last-child {
+    border-bottom: 0 !important;
+}
+
+.blv26menu-row {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+}
+
+.blv26menu-name {
+    color: var(--blv26pdf-ink) !important;
+    font-family: var(--blv26pdf-body) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+}
+
+.blv26menu-price {
+    flex: none !important;
+    max-width: 55% !important;
+    color: var(--blv26pdf-fuchsia) !important;
+    font-family: var(--blv26pdf-body) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    text-align: right !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+.blv26pdf-widget .blv26menu-desc {
+    margin-top: 3px !important;
+    color: var(--blv26pdf-muted) !important;
+    font-family: var(--blv26pdf-body) !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+
+.blv26pdf-widget .blv26menu-note {
+    color: var(--blv26pdf-muted) !important;
+    font-family: var(--blv26pdf-body) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+@media (max-width: 767px) {
+    .blv26menu-grid {
+        columns: 1 !important;
+        padding: 6px 16px 22px !important;
+    }
+
+    .blv26menu-sec {
+        margin-bottom: 26px !important;
+    }
+
+    .blv26menu-summary {
+        padding: 14px 16px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blv26menu-caret {
+        transition: none !important;
+    }
+}

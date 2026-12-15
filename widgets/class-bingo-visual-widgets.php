@@ -346,6 +346,16 @@ class BLV_Carta_Widget extends BLV_Visual_Base_Widget {
 		$this->add_control( 'alergenos_pdf', array( 'label' => esc_html__( 'PDF alérgenos', 'bingo-essentials' ), 'type' => Controls_Manager::MEDIA, 'media_types' => array( 'application/pdf' ), 'default' => array( 'url' => blv_be_upload_url( '2026/06/carta.alergenos.2026.pdf' ) ) ) );
 		$this->add_control( 'skip_alergenos_first_page', array( 'label' => esc_html__( 'Ocultar primera página de alérgenos', 'bingo-essentials' ), 'type' => Controls_Manager::SWITCHER, 'label_on' => esc_html__( 'Sí', 'bingo-essentials' ), 'label_off' => esc_html__( 'No', 'bingo-essentials' ), 'return_value' => 'yes', 'default' => 'yes' ) );
 		$this->end_controls_section();
+
+		$this->start_controls_section( 'section_menu_text', array( 'label' => esc_html__( 'Carta en texto', 'bingo-essentials' ) ) );
+		$this->add_control( 'menu_text_show', array( 'label' => esc_html__( 'Mostrar la carta en texto', 'bingo-essentials' ), 'type' => Controls_Manager::SWITCHER, 'label_on' => esc_html__( 'Sí', 'bingo-essentials' ), 'label_off' => esc_html__( 'No', 'bingo-essentials' ), 'return_value' => 'yes', 'default' => 'yes', 'description' => esc_html__( 'Versión en texto bajo el visor de PDF: la leen Google y los lectores de pantalla. Actualízala cuando cambie el PDF.', 'bingo-essentials' ) ) );
+		$this->add_control( 'menu_text_title', array( 'label' => esc_html__( 'Título', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'La carta en texto', 'label_block' => true ) );
+		$this->add_control( 'menu_food_label', array( 'label' => esc_html__( 'Desplegable carta', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Carta del restaurante: platos y precios', 'label_block' => true ) );
+		$this->add_control( 'menu_food_text', array( 'label' => esc_html__( 'Carta', 'bingo-essentials' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 16, 'default' => blv_be_carta_default_text(), 'description' => esc_html__( '"# Sección" abre una sección. Cada plato: Nombre | descripción | precio. "> texto" añade una nota.', 'bingo-essentials' ) ) );
+		$this->add_control( 'menu_drinks_label', array( 'label' => esc_html__( 'Desplegable bebidas', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Carta de bebidas y precios', 'label_block' => true, 'separator' => 'before' ) );
+		$this->add_control( 'menu_drinks_text', array( 'label' => esc_html__( 'Bebidas', 'bingo-essentials' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 16, 'default' => blv_be_bebidas_default_text() ) );
+		$this->add_control( 'menu_text_note', array( 'label' => esc_html__( 'Nota', 'bingo-essentials' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2, 'default' => 'Precios en euros. Todos nuestros platos pueden contener trazas de alérgenos: consulta la carta de alérgenos o pregunta a nuestro equipo.' ) );
+		$this->end_controls_section();
 	}
 
 	private function pdf_url( $settings, $key ) {
@@ -382,6 +392,63 @@ class BLV_Carta_Widget extends BLV_Visual_Base_Widget {
 		echo '</div></article>';
 	}
 
+	private function render_menu_block( $label, $text, $uid, $kind ) {
+		$sections = blv_be_parse_menu_text( $text );
+		if ( ! $sections || '' === trim( (string) $label ) ) {
+			return;
+		}
+		echo '<details class="blv26menu-block" id="blv26menu-' . esc_attr( $kind . '-' . $uid ) . '">';
+		echo '<summary class="blv26menu-summary"><span>' . esc_html( $label ) . '</span>' . blv_be_icon( 'caret-down', 'blv26menu-caret' ) . '</summary>';
+		echo '<div class="blv26menu-grid">';
+		foreach ( $sections as $sec ) {
+			echo '<section class="blv26menu-sec">';
+			if ( '' !== $sec['title'] ) {
+				echo '<h3 class="blv26menu-sec-title">' . esc_html( $sec['title'] ) . '</h3>';
+			}
+			foreach ( $sec['notes'] as $n ) {
+				echo '<p class="blv26menu-sec-note">' . esc_html( $n ) . '</p>';
+			}
+			if ( $sec['items'] ) {
+				echo '<ul class="blv26menu-list">';
+				foreach ( $sec['items'] as $it ) {
+					echo '<li class="blv26menu-item"><div class="blv26menu-row"><span class="blv26menu-name">' . esc_html( $it['name'] ) . '</span>';
+					if ( '' !== $it['price'] ) {
+						echo '<span class="blv26menu-price">' . esc_html( $it['price'] ) . '</span>';
+					}
+					echo '</div>';
+					if ( '' !== $it['desc'] ) {
+						echo '<p class="blv26menu-desc">' . esc_html( $it['desc'] ) . '</p>';
+					}
+					echo '</li>';
+				}
+				echo '</ul>';
+			}
+			echo '</section>';
+		}
+		echo '</div></details>';
+	}
+
+	private function render_menu_text( $s, $uid ) {
+		if ( 'yes' !== ( $s['menu_text_show'] ?? 'yes' ) ) {
+			return;
+		}
+		$food   = $s['menu_food_text'] ?? blv_be_carta_default_text();
+		$drinks = $s['menu_drinks_text'] ?? blv_be_bebidas_default_text();
+		if ( '' === trim( (string) $food ) && '' === trim( (string) $drinks ) ) {
+			return;
+		}
+		echo '<div class="blv26menu">';
+		if ( '' !== trim( (string) ( $s['menu_text_title'] ?? '' ) ) ) {
+			echo '<h2 class="blv26menu-title">' . esc_html( $s['menu_text_title'] ) . '</h2>';
+		}
+		$this->render_menu_block( $s['menu_food_label'] ?? 'Carta del restaurante: platos y precios', $food, $uid, 'carta' );
+		$this->render_menu_block( $s['menu_drinks_label'] ?? 'Carta de bebidas y precios', $drinks, $uid, 'bebidas' );
+		if ( '' !== trim( (string) ( $s['menu_text_note'] ?? '' ) ) ) {
+			echo '<p class="blv26menu-note">' . esc_html( $s['menu_text_note'] ) . '</p>';
+		}
+		echo '</div>';
+	}
+
 	protected function render() {
 		$s   = $this->get_settings_for_display();
 		$uid = $this->get_id();
@@ -398,6 +465,7 @@ class BLV_Carta_Widget extends BLV_Visual_Base_Widget {
 		$this->render_panel( 'bebidas', $s['bebidas_title'] ?? 'Carta de bebidas', __( 'No se ha podido cargar la carta de bebidas.', 'bingo-essentials' ), false, $uid );
 		$this->render_panel( 'alergenos', $s['alergenos_title'] ?? 'Carta de alérgenos', __( 'No se ha podido cargar la carta de alérgenos.', 'bingo-essentials' ), false, $uid, ( 'yes' === ( $s['skip_alergenos_first_page'] ?? '' ) ) );
 		echo '</div>';
+		$this->render_menu_text( $s, $uid );
 		if ( ! empty( $s['note'] ) ) {
 			echo '<p class="blv26pdf-note">' . esc_html( $s['note'] ) . '</p>';
 		}
