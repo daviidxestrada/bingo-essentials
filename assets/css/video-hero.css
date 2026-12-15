@@ -178,6 +178,40 @@
         0 18px 48px rgb(3 20 0 / 65%);
 }
 
+/* H1 con titular + subtítulo (portada). */
+.blv-vh__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 !important;
+    padding: 0;
+    font: inherit;
+}
+
+.blv-vh--left .blv-vh__heading {
+    align-items: flex-start;
+}
+
+.blv-vh__heading .blv-vh__title {
+    display: block;
+}
+
+.blv-vh__subtitle {
+    display: block;
+    margin-top: clamp(10px, 1.4vw, 16px);
+    color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+    font-size: clamp(0.9375rem, 0.85rem + 0.45vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-wrap: balance;
+    text-shadow:
+        0 1px 2px rgb(3 20 0 / 75%),
+        0 4px 18px rgb(3 20 0 / 65%);
+}
+
 .blv-vh__word {
     display: inline-block;
     white-space: nowrap;
@@ -334,6 +368,7 @@
 .blv-vh.is-pre:not(.is-play) .blv-vh__title,
 .blv-vh.is-pre:not(.is-play) .blv-vh__rule,
 .blv-vh.is-pre:not(.is-play) .blv-vh__lead,
+.blv-vh.is-pre:not(.is-play) .blv-vh__subtitle,
 .blv-vh.is-pre:not(.is-play) .blv-vh__button {
     opacity: 0;
     animation: blvVhFailsafe 0.6s ease 2.6s forwards;
@@ -405,6 +440,7 @@
 }
 
 /* Texto: entra justo detrás del titular. */
+.blv-vh.is-play .blv-vh__subtitle,
 .blv-vh.is-play .blv-vh__lead {
     animation: blvVhButton 800ms var(--blv-vh-ease) var(--t-lead, 2400ms) both;
 }

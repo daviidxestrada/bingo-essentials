@@ -46,6 +46,9 @@ abstract class BLV_Hero_Base_Widget extends Widget_Base {
 			$this->add_control( 'script', array( 'label' => esc_html__( 'Línea manuscrita', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Bienvenido a', 'label_block' => true, 'description' => esc_html__( 'Se escribe letra a letra en dorado. Mejor corta: 1 a 3 palabras.', 'bingo-essentials' ) ) );
 		}
 		$this->add_control( 'title', array( 'label' => esc_html__( 'Titular', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => $d['title'], 'label_block' => true ) );
+		if ( 'home' === $this->variant() ) {
+			$this->add_control( 'subtitle', array( 'label' => esc_html__( 'Subtítulo (dentro del H1)', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Sala de bingo en Madrid desde 1997', 'label_block' => true, 'description' => esc_html__( 'Línea pequeña bajo el titular. Forma parte del H1, así que Google lee los dos juntos. Vacío para ocultarla.', 'bingo-essentials' ) ) );
+		}
 		$this->add_control(
 			'title_tag',
 			array(
@@ -248,7 +251,11 @@ abstract class BLV_Hero_Base_Widget extends Widget_Base {
 			echo '<svg class="blv-vh__script-svg" aria-hidden="true" focusable="false" data-blv-vh-svg><text class="blv-vh__measure" x="0" y="0">' . esc_html( $script ) . '</text></svg>';
 			echo '</p>';
 		}
-		if ( '' !== $title ) {
+		$subtitle = 'home' === $variant ? trim( (string) ( $s['subtitle'] ?? '' ) ) : '';
+		if ( '' !== $title && '' !== $subtitle ) {
+			// Titular animado + subtítulo dentro del mismo H1.
+			echo '<' . $tag . ' class="blv-vh__heading"><span class="blv-vh__title" data-blv-vh-title>' . esc_html( $title ) . '</span> <span class="blv-vh__subtitle">' . esc_html( $subtitle ) . '</span></' . $tag . '>';
+		} elseif ( '' !== $title ) {
 			echo '<' . $tag . ' class="blv-vh__title" data-blv-vh-title>' . esc_html( $title ) . '</' . $tag . '>';
 		}
 		echo '<span class="blv-vh__rule" aria-hidden="true"></span>';

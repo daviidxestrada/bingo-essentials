@@ -1,0 +1,197 @@
+/* =============================================================
+   BINGO LAS VEGAS – CONTENIDO DE PORTADA
+   blv_home_intro (bienvenida) y blv_home_info (bloques con H2).
+   Mismo verde de sala, oro y tipografías que el resto del sitio.
+   ============================================================= */
+
+.elementor-widget-blv_home_intro,
+.elementor-widget-blv_home_intro > .elementor-widget-container,
+.elementor-widget-blv_home_info,
+.elementor-widget-blv_home_info > .elementor-widget-container {
+    width: 100%;
+}
+
+.blv-hc,
+.blv-hc *,
+.blv-hc *::before,
+.blv-hc *::after {
+    box-sizing: border-box;
+}
+
+.blv-hc {
+    --blv-hc-gold: var(--blv-gold, #fdb314);
+    --blv-hc-fuchsia: var(--blv-fuchsia, #ce0046);
+    --blv-hc-surface: var(--blv-green-deep, #031400);
+    --blv-hc-muted: rgba(255, 255, 255, 0.75);
+    width: 100%;
+    padding: clamp(56px, 7vw, 96px) var(--blv-gutter, clamp(20px, 4vw, 56px));
+    color: #ffffff;
+    font-family: 'Open Sans', sans-serif;
+    background: var(--blv-green, #052000);
+}
+
+.blv-hc__inner {
+    max-width: var(--blv-container, 1240px);
+    margin: 0 auto;
+}
+
+.blv-hc__inner--narrow {
+    max-width: 820px;
+    text-align: center;
+}
+
+.blv-hc .blv-hc__eyebrow {
+    margin: 0 0 12px;
+    color: var(--blv-hc-gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.blv-hc .blv-hc__eyebrow--center {
+    margin-bottom: clamp(28px, 4vw, 44px);
+    text-align: center;
+}
+
+.blv-hc .blv-hc__title {
+    margin: 0;
+    color: #ffffff;
+    font-family: 'Libre Bodoni', Georgia, serif;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.blv-hc__rule {
+    display: block;
+    width: 96px;
+    height: 4px;
+    margin: 22px auto 26px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff2a73 0%, var(--blv-hc-fuchsia) 52%, #8e0031 100%);
+}
+
+.blv-hc .blv-hc__lead {
+    margin: 0 0 16px;
+    color: var(--blv-hc-muted);
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    line-height: 1.7;
+}
+
+.blv-hc .blv-hc__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.blv-hc .blv-hc__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 1px solid rgba(253, 179, 20, 0.6);
+    border-radius: 999px;
+    color: var(--blv-hc-gold);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.blv-hc .blv-hc__chip:hover {
+    background: var(--blv-hc-gold);
+    color: var(--blv-green-ink, #020d00);
+}
+
+.blv-hc__arrow {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+/* ---- Bloques ---- */
+
+.blv-hc__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+}
+
+.blv-hc__card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3vw, 34px);
+    border-left: 3px solid var(--blv-hc-gold);
+    border-radius: 0 6px 6px 0;
+    background: var(--blv-hc-surface);
+}
+
+.blv-hc .blv-hc__card-title {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-family: 'Libre Bodoni', Georgia, serif;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.blv-hc .blv-hc__card-text {
+    margin: 0;
+    color: var(--blv-hc-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.blv-hc .blv-hc__card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: 14px;
+    color: var(--blv-hc-gold);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.blv-hc .blv-hc__card-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.blv-hc a:focus-visible {
+    outline: 2px solid var(--blv-hc-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (max-width: 767px) {
+    .blv-hc__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .blv-hc .blv-hc__links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .blv-hc .blv-hc__chip {
+        justify-content: center;
+        min-height: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blv-hc * {
+        transition-duration: 0.01ms !important;
+    }
+}
