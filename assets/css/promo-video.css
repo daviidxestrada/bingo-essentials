@@ -1,0 +1,23 @@
+/* Widget "Vídeo Bingo Las Vegas" (blv_video): Vimeo o MP4 a todo el ancho. */
+.elementor-widget-blv_video,
+.elementor-widget-blv_video > .elementor-widget-container {
+    width: 100%;
+}
+
+.blv-pv {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--blv-pv-ratio, 16/9);
+    overflow: hidden;
+    background: #000000;
+}
+
+.blv-pv__media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+}

@@ -4,7 +4,7 @@ Tags: elementor, widgets, bingo
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.0.38
+Stable tag: 1.0.39
 License: GPLv2 or later
 
 Widgets esenciales de Elementor para Bingo Las Vegas.
@@ -15,6 +15,9 @@ Bingo Essentials incluye widgets de Elementor para las secciones "Dónde Estamos
 y "Nuestra Historia" de Bingo Las Vegas.
 
 == Changelog ==
+
+= 1.0.39 =
+* Nuevo widget "Vídeo Bingo Las Vegas" (blv_video): enlace de Vimeo (también vídeos ocultos) o, si está vacío, MP4 de la biblioteca. Reproducción automática sin sonido, bucle y controles configurables.
 
 = 1.0.38 =
 * Imágenes responsive (srcset, sizes, width y height) en las tarjetas de experiencias, los sorteos y promociones y el cartel de partidas especiales: cada pantalla descarga el tamaño que necesita en lugar del original. Los visores ampliados siguen mostrando la imagen completa.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Bingo Essentials
  * Description:        Widgets esenciales de Elementor para Bingo Las Vegas: Dónde Estamos, Nuestra Historia, bloques visuales y páginas legales.
- * Version:           1.0.38
+ * Version:           1.0.39
  * Author:            Bingo Las Vegas
  * Text Domain:       bingo-essentials
  * Requires Plugins:  elementor
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No acceso directo.
 }
 
-define( 'BLV_BE_VERSION', '1.0.38' );
+define( 'BLV_BE_VERSION', '1.0.39' );
 define( 'BLV_BE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BLV_BE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -117,6 +117,7 @@ add_action( 'elementor/widgets/register', function ( $widgets_manager ) {
 	require_once BLV_BE_PATH . 'widgets/class-map-card-widget.php';
 	require_once BLV_BE_PATH . 'widgets/class-home-content-widgets.php';
 	require_once BLV_BE_PATH . 'widgets/class-info-pages-widgets.php';
+	require_once BLV_BE_PATH . 'widgets/class-promo-video-widget.php';
 
 	$widgets_manager->register( new \BLV_BE_Donde_Estamos_Widget() );
 	$widgets_manager->register( new \BLV_Historia_Hero_Widget() );
@@ -144,6 +145,7 @@ add_action( 'elementor/widgets/register', function ( $widgets_manager ) {
 	$widgets_manager->register( new \BLV_Gallery_Widget() );
 	$widgets_manager->register( new \BLV_Faq_Widget() );
 	$widgets_manager->register( new \BLV_Text_Sections_Widget() );
+	$widgets_manager->register( new \BLV_Promo_Video_Widget() );
 } );
 
 /**
@@ -227,6 +229,12 @@ function blv_be_register_assets() {
 		'blv-be-map-card',
 		BLV_BE_URL . 'assets/css/map-card.css',
 		array( 'blv-de-fonts' ),
+		BLV_BE_VERSION
+	);
+	wp_register_style(
+		'blv-be-promo-video',
+		BLV_BE_URL . 'assets/css/promo-video.css',
+		array(),
 		BLV_BE_VERSION
 	);
 	wp_register_style(
