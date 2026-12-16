@@ -175,6 +175,8 @@
 .blv-widget .location-section {
     padding: 6rem var(--blv-gutter, 5%) !important;
     position: relative !important;
+    /* Lo que entra animado desde un lado nunca ensancha la página. */
+    overflow-x: clip !important;
 }
 
 .blv-widget .location-container {

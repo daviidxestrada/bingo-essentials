@@ -33,6 +33,10 @@
         try {
             gsap.registerPlugin( ScrollTrigger );
 
+            // Con una sola columna (tablet y móvil) la tarjeta y el mapa entran desde abajo:
+            // desplazados a un lado, mientras esperan su turno, ensanchaban la página.
+            var stacked = window.matchMedia && window.matchMedia( '(max-width: 1024px)' ).matches;
+
             w.querySelectorAll( '.location-section' ).forEach( function ( sec, i ) {
                 var isReverse = sec.classList.contains( 'blv-reverse' );
                 var card = sec.querySelector( '.location-info-card' );
@@ -46,13 +50,13 @@
                     scrollTrigger: onLoad ? undefined : { trigger: sec, start: 'top 80%', once: true }
                 } );
                 if ( card ) {
-                    tl.from( card, { autoAlpha: 0, x: isReverse ? 50 : -50, duration: 0.6 } );
+                    tl.from( card, stacked ? { autoAlpha: 0, y: 32, duration: 0.6 } : { autoAlpha: 0, x: isReverse ? 50 : -50, duration: 0.6 } );
                 }
                 if ( cardKids.length ) {
                     tl.from( cardKids, { y: 18, duration: 0.45, stagger: 0.06 }, '-=0.4' );
                 }
                 if ( mapWrap ) {
-                    tl.from( mapWrap, { autoAlpha: 0, x: isReverse ? -50 : 50, duration: 0.6 }, '-=0.55' );
+                    tl.from( mapWrap, stacked ? { autoAlpha: 0, y: 32, duration: 0.6 } : { autoAlpha: 0, x: isReverse ? -50 : 50, duration: 0.6 }, '-=0.55' );
                 }
             } );
 
