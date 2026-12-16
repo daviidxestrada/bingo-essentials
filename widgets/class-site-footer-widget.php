@@ -35,13 +35,13 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 
 	private function default_links() {
 		return array(
-			array( 'text' => 'Política de Privacidad', 'link' => array( 'url' => home_url( '/politica-de-privacidad-2/' ) ) ),
-			array( 'text' => 'Política de Cookies', 'link' => array( 'url' => home_url( '/politica-de-cookies-2/' ) ) ),
-			array( 'text' => 'Aviso Legal', 'link' => array( 'url' => home_url( '/aviso-legal-2/' ) ) ),
-			array( 'text' => 'Canal Ético', 'link' => array( 'url' => home_url( '/canal-etico/' ) ) ),
-			array( 'text' => 'Trabaja con nosotros', 'link' => array( 'url' => home_url( '/trabaja-con-nosotros/' ) ) ),
-			array( 'text' => 'Preguntas frecuentes', 'link' => array( 'url' => home_url( '/preguntas-frecuentes/' ) ) ),
-			array( 'text' => 'Juego responsable', 'link' => array( 'url' => home_url( '/juego-responsable/' ) ) ),
+			array( 'text' => 'Preguntas frecuentes', 'link' => array( 'url' => home_url( '/preguntas-frecuentes/' ) ), 'group' => 'info' ),
+			array( 'text' => 'Juego responsable', 'link' => array( 'url' => home_url( '/juego-responsable/' ) ), 'group' => 'info' ),
+			array( 'text' => 'Trabaja con nosotros', 'link' => array( 'url' => home_url( '/trabaja-con-nosotros/' ) ), 'group' => 'info' ),
+			array( 'text' => 'Aviso legal', 'link' => array( 'url' => home_url( '/aviso-legal-2/' ) ), 'group' => 'legal' ),
+			array( 'text' => 'Política de privacidad', 'link' => array( 'url' => home_url( '/politica-de-privacidad-2/' ) ), 'group' => 'legal' ),
+			array( 'text' => 'Política de cookies', 'link' => array( 'url' => home_url( '/politica-de-cookies-2/' ) ), 'group' => 'legal' ),
+			array( 'text' => 'Canal ético', 'link' => array( 'url' => home_url( '/canal-etico/' ) ), 'group' => 'legal' ),
 		);
 	}
 
@@ -98,6 +98,7 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 		$this->switcher( 'show_logo', esc_html__( 'Mostrar logo', 'bingo-essentials' ) );
 		$this->add_control( 'logo', array( 'label' => esc_html__( 'Logo', 'bingo-essentials' ), 'type' => Controls_Manager::MEDIA, 'media_types' => array( 'image', 'svg' ), 'default' => array( 'url' => blv_be_upload_url( '2026/03/LOGOBINGOMATRIZ.svg' ) ), 'condition' => array( 'show_logo' => 'yes' ) ) );
 		$this->add_control( 'logo_alt', array( 'label' => esc_html__( 'Texto alternativo', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Bingo Las Vegas', 'condition' => array( 'show_logo' => 'yes' ) ) );
+		$this->add_control( 'tagline', array( 'label' => esc_html__( 'Frase bajo el logo', 'bingo-essentials' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 2, 'default' => 'Sala de bingo en Ciudad Lineal, Madrid, desde 1997.' ) );
 		$this->end_controls_section();
 
 		// ---- Enlaces ----
@@ -118,6 +119,19 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 		$repeater = new Repeater();
 		$repeater->add_control( 'text', array( 'label' => esc_html__( 'Texto', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => esc_html__( 'Nuevo enlace', 'bingo-essentials' ), 'label_block' => true ) );
 		$repeater->add_control( 'link', array( 'label' => esc_html__( 'Enlace', 'bingo-essentials' ), 'type' => Controls_Manager::URL, 'default' => array( 'url' => '' ) ) );
+		$repeater->add_control(
+			'group',
+			array(
+				'label'   => esc_html__( 'Columna', 'bingo-essentials' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'auto',
+				'options' => array(
+					'auto'  => esc_html__( 'Automática (legal si es aviso, privacidad, cookies o canal)', 'bingo-essentials' ),
+					'info'  => esc_html__( 'Información', 'bingo-essentials' ),
+					'legal' => esc_html__( 'Legal', 'bingo-essentials' ),
+				),
+			)
+		);
 
 		$this->add_control(
 			'links',
@@ -135,12 +149,15 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 		foreach ( wp_get_nav_menus() as $menu ) {
 			$menus[ $menu->slug ] = $menu->name;
 		}
+		$this->add_control( 'info_title', array( 'label' => esc_html__( 'Título de la columna Información', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Información', 'separator' => 'before' ) );
+		$this->add_control( 'legal_title', array( 'label' => esc_html__( 'Título de la columna Legal', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Legal' ) );
 		$this->add_control( 'wp_menu', array( 'label' => esc_html__( 'Menú de WordPress', 'bingo-essentials' ), 'type' => Controls_Manager::SELECT, 'options' => $menus, 'default' => 'legal', 'condition' => array( 'links_source' => 'wp' ) ) );
 		$this->end_controls_section();
 
 		// ---- Redes ----
 		$this->start_controls_section( 'section_social', array( 'label' => esc_html__( 'Redes sociales', 'bingo-essentials' ) ) );
 		$this->switcher( 'show_social', esc_html__( 'Mostrar redes', 'bingo-essentials' ) );
+		$this->add_control( 'social_title', array( 'label' => esc_html__( 'Título', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Síguenos', 'condition' => array( 'show_social' => 'yes' ) ) );
 
 		$social = new Repeater();
 		$social->add_control( 'label', array( 'label' => esc_html__( 'Nombre', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Instagram' ) );
@@ -228,6 +245,15 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 		return $links;
 	}
 
+	private function link_group( $item ) {
+		$group = $item['group'] ?? 'auto';
+		if ( 'info' === $group || 'legal' === $group ) {
+			return $group;
+		}
+		$haystack = remove_accents( strtolower( ( $item['text'] ?? '' ) . ' ' . ( $item['link']['url'] ?? '' ) ) );
+		return preg_match( '/aviso|legal|privacidad|cookies|canal|condiciones/', $haystack ) ? 'legal' : 'info';
+	}
+
 	private function render_visit( $s ) {
 		$info  = blv_be_business_info();
 		$title = trim( (string) ( $s['visit_title'] ?? 'Visítanos' ) );
@@ -280,21 +306,53 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 		$show_social = 'yes' === ( $s['show_social'] ?? 'yes' ) && ! empty( $s['social_items'] );
 		echo '<div class="blv-ft__main' . ( $show_logo ? '' : ' no-logo' ) . ( $show_social ? '' : ' no-social' ) . '"><div class="blv-ft__main-inner">';
 
-		if ( $show_logo ) {
-			$logo = ! empty( $s['logo']['url'] ) ? $s['logo']['url'] : blv_be_upload_url( '2026/03/LOGOBINGOMATRIZ.svg' );
-			echo '<a class="blv-ft__logo" href="' . esc_url( home_url( '/' ) ) . '" aria-label="' . esc_attr__( 'Bingo Las Vegas, ir al inicio', 'bingo-essentials' ) . '"><img src="' . esc_url( $logo ) . '" alt="' . esc_attr( $s['logo_alt'] ?? 'Bingo Las Vegas' ) . '" width="140" height="71" loading="lazy" decoding="async"></a>';
+		$tagline = trim( (string) ( $s['tagline'] ?? '' ) );
+		if ( $show_logo || '' !== $tagline ) {
+			echo '<div class="blv-ft__brand">';
+			if ( $show_logo ) {
+				$logo = ! empty( $s['logo']['url'] ) ? $s['logo']['url'] : blv_be_upload_url( '2026/03/LOGOBINGOMATRIZ.svg' );
+				echo '<a class="blv-ft__logo" href="' . esc_url( home_url( '/' ) ) . '" aria-label="' . esc_attr__( 'Bingo Las Vegas, ir al inicio', 'bingo-essentials' ) . '"><img src="' . esc_url( $logo ) . '" alt="' . esc_attr( $s['logo_alt'] ?? 'Bingo Las Vegas' ) . '" width="140" height="71" loading="lazy" decoding="async"></a>';
+			}
+			if ( '' !== $tagline ) {
+				echo '<p class="blv-ft__tagline">' . esc_html( $tagline ) . '</p>';
+			}
+			echo '</div>';
 		}
 
 		if ( $links ) {
-			echo '<nav class="blv-ft__nav" aria-label="' . esc_attr__( 'Enlaces legales', 'bingo-essentials' ) . '"><ul class="blv-ft__links">';
+			$groups = array( 'info' => array(), 'legal' => array() );
 			foreach ( $links as $item ) {
-				$current = $this->is_current( $item['link']['url'] );
-				echo '<li><a class="blv-ft__link' . ( $current ? ' is-active' : '' ) . '"' . $this->link_attrs( $item['link'] ) . ( $current ? ' aria-current="page"' : '' ) . '>' . esc_html( $item['text'] ) . '</a></li>';
+				$groups[ $this->link_group( $item ) ][] = $item;
 			}
-			echo '</ul></nav>';
+			$titles = array(
+				'info'  => trim( (string) ( $s['info_title'] ?? 'Información' ) ),
+				'legal' => trim( (string) ( $s['legal_title'] ?? 'Legal' ) ),
+			);
+			echo '<nav class="blv-ft__nav" aria-label="' . esc_attr__( 'Enlaces del pie', 'bingo-essentials' ) . '">';
+			foreach ( $groups as $key => $items ) {
+				if ( ! $items ) {
+					continue;
+				}
+				echo '<div class="blv-ft__col blv-ft__col--' . esc_attr( $key ) . '">';
+				if ( '' !== $titles[ $key ] ) {
+					echo '<p class="blv-ft__col-title">' . esc_html( $titles[ $key ] ) . '</p>';
+				}
+				echo '<ul class="blv-ft__links">';
+				foreach ( $items as $item ) {
+					$current = $this->is_current( $item['link']['url'] );
+					echo '<li><a class="blv-ft__link' . ( $current ? ' is-active' : '' ) . '"' . $this->link_attrs( $item['link'] ) . ( $current ? ' aria-current="page"' : '' ) . '>' . esc_html( $item['text'] ) . '</a></li>';
+				}
+				echo '</ul></div>';
+			}
+			echo '</nav>';
 		}
 
 		if ( $show_social ) {
+			echo '<div class="blv-ft__follow">';
+			$social_title = trim( (string) ( $s['social_title'] ?? 'Síguenos' ) );
+			if ( '' !== $social_title ) {
+				echo '<p class="blv-ft__col-title">' . esc_html( $social_title ) . '</p>';
+			}
 			echo '<ul class="blv-ft__social">';
 			foreach ( $s['social_items'] as $item ) {
 				if ( empty( $item['link']['url'] ) ) {
@@ -305,7 +363,7 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 				echo blv_be_render_icon( $item['icon'] ?? array() );
 				echo '</a></li>';
 			}
-			echo '</ul>';
+			echo '</ul></div>';
 		}
 
 		echo '</div></div>';
