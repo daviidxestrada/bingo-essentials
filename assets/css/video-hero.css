@@ -540,6 +540,12 @@
    ============================================================= */
 
 .blv-vh--has-info {
+    /* Alto = pantalla menos cabecera (96 px; 76 px en móvil) y barra de
+       administración: la franja queda justo al final de la pantalla, sin
+       asomar la sección siguiente. video-hero.js afina el valor midiendo. */
+    --blv-vh-offset: calc(96px + var(--wp-admin--admin-bar--height, 0px));
+    min-height: calc(100vh - var(--blv-vh-offset)) !important;
+    min-height: calc(100svh - var(--blv-vh-offset)) !important;
     padding-bottom: clamp(120px, 14vh, 150px);
 }
 
@@ -618,6 +624,7 @@
 
 @media (max-width: 767px) {
     .blv-vh--has-info {
+        --blv-vh-offset: calc(76px + var(--wp-admin--admin-bar--height, 0px));
         padding-bottom: 150px;
     }
 

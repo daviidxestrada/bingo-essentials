@@ -160,9 +160,36 @@
         }
     }
 
+    // Portada: el hero con la franja de datos ocupa justo la pantalla que
+    // queda bajo la cabecera. Se mide con la página arriba del todo, porque
+    // al hacer scroll la cabecera fija se encoge.
+    function fitInfo() {
+        if (window.scrollY > 12) {
+            return;
+        }
+        document.querySelectorAll('.blv-vh--has-info').forEach(function (hero) {
+            var top = Math.round(hero.getBoundingClientRect().top + window.scrollY);
+            if (top >= 0 && top < 400) {
+                hero.style.setProperty('--blv-vh-offset', top + 'px');
+            }
+        });
+    }
+
+    // Tras un cambio de tamaño se espera a que la cabecera termine su
+    // transición de alto (0,45 s) antes de volver a medir.
+    var fitTimer = 0;
+    function queueFit() {
+        clearTimeout(fitTimer);
+        fitTimer = setTimeout(fitInfo, 500);
+    }
+
     function boot(scope) {
         (scope || document).querySelectorAll('[data-blv-vh]').forEach(init);
+        fitInfo();
     }
+
+    window.addEventListener('resize', queueFit);
+    window.addEventListener('load', queueFit);
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () { boot(); });
