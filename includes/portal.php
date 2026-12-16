@@ -417,6 +417,11 @@ add_action( 'admin_menu', function () {
 					'tab'   => $tab,
 					'stats' => rest_url( 'blv/v1/estadisticas' ),
 					'nonce' => wp_create_nonce( 'wp_rest' ),
+					'icons' => 'carta' === $tab ? array(
+						'plus'  => blv_be_icon( 'plus' ),
+						'trash' => blv_be_icon( 'trash' ),
+						'caret' => blv_be_icon( 'caret-down' ),
+					) : array(),
 				)
 			) . ';',
 			'before'
@@ -597,27 +602,29 @@ function blv_be_portal_render_carta() {
 
 		<section class="blv-hm-section" aria-labelledby="blv-carta-text-title">
 			<div class="blv-hm-section__head">
-				<h2 id="blv-carta-text-title" class="blv-hm-h2"><?php esc_html_e( 'Carta en texto', 'bingo-essentials' ); ?></h2>
-				<p class="blv-hm-help"><?php esc_html_e( 'La misma carta escrita en texto, debajo del visor. La leen Google y los lectores de pantalla, así que cámbiala a la vez que el PDF.', 'bingo-essentials' ); ?></p>
+				<h2 id="blv-carta-text-title" class="blv-hm-h2"><?php esc_html_e( 'Platos y precios', 'bingo-essentials' ); ?></h2>
+				<p class="blv-hm-help"><?php esc_html_e( 'Aparecen en la web debajo del visor de PDF y los leen Google y los lectores de pantalla. Cuando cambies un precio en el PDF, cámbialo también aquí.', 'bingo-essentials' ); ?></p>
 			</div>
 
-			<dl class="blv-menu-format">
-				<div><dt><code># Panes</code></dt><dd><?php esc_html_e( 'Empieza una sección.', 'bingo-essentials' ); ?></dd></div>
-				<div><dt><code>Nombre | descripción | precio</code></dt><dd><?php esc_html_e( 'Un plato por línea. La descripción se puede dejar vacía.', 'bingo-essentials' ); ?></dd></div>
-				<div><dt><code>&gt; Texto</code></dt><dd><?php esc_html_e( 'Una nota debajo de la sección.', 'bingo-essentials' ); ?></dd></div>
-			</dl>
+			<div class="blv-menu-editor" data-blv-menu-editor hidden></div>
 
-			<div class="blv-menu-grid">
-				<label class="blv-hm-field">
-					<span class="blv-hm-label"><?php esc_html_e( 'Carta del restaurante', 'bingo-essentials' ); ?></span>
-					<textarea name="food_text" rows="20" spellcheck="true" data-blv-menu-text><?php echo esc_textarea( $view['food_text'] ); ?></textarea>
-					<span class="blv-hm-hint" data-blv-menu-count></span>
-				</label>
-				<label class="blv-hm-field">
-					<span class="blv-hm-label"><?php esc_html_e( 'Bebidas', 'bingo-essentials' ); ?></span>
-					<textarea name="drinks_text" rows="20" spellcheck="true" data-blv-menu-text><?php echo esc_textarea( $view['drinks_text'] ); ?></textarea>
-					<span class="blv-hm-hint" data-blv-menu-count></span>
-				</label>
+			<div data-blv-menu-raw>
+				<dl class="blv-menu-format">
+					<div><dt><code># Panes</code></dt><dd><?php esc_html_e( 'Empieza una sección.', 'bingo-essentials' ); ?></dd></div>
+					<div><dt><code>Nombre | descripción | precio</code></dt><dd><?php esc_html_e( 'Un plato por línea. La descripción se puede dejar vacía.', 'bingo-essentials' ); ?></dd></div>
+					<div><dt><code>&gt; Texto</code></dt><dd><?php esc_html_e( 'Una nota debajo de la sección.', 'bingo-essentials' ); ?></dd></div>
+				</dl>
+
+				<div class="blv-menu-grid">
+					<label class="blv-hm-field">
+						<span class="blv-hm-label"><?php esc_html_e( 'Comida', 'bingo-essentials' ); ?></span>
+						<textarea name="food_text" rows="20" spellcheck="true" data-blv-menu-text="comida"><?php echo esc_textarea( $view['food_text'] ); ?></textarea>
+					</label>
+					<label class="blv-hm-field">
+						<span class="blv-hm-label"><?php esc_html_e( 'Bebidas', 'bingo-essentials' ); ?></span>
+						<textarea name="drinks_text" rows="20" spellcheck="true" data-blv-menu-text="bebidas"><?php echo esc_textarea( $view['drinks_text'] ); ?></textarea>
+					</label>
+				</div>
 			</div>
 		</section>
 

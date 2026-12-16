@@ -4,7 +4,7 @@ Tags: elementor, widgets, bingo
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.0.46
+Stable tag: 1.0.47
 License: GPLv2 or later
 
 Widgets esenciales de Elementor para Bingo Las Vegas.
@@ -15,6 +15,9 @@ Bingo Essentials incluye widgets de Elementor para las secciones "Dónde Estamos
 y "Nuestra Historia" de Bingo Las Vegas.
 
 == Changelog ==
+
+= 1.0.47 =
+* Portal del Bingo, pestaña Carta: los platos y precios se editan con un editor visual (secciones, fichas de plato con vista previa, subir y bajar, deshacer). El formato guardado no cambia.
 
 = 1.0.46 =
 * «Fotos Home» pasa a ser el Portal del Bingo, con cuatro pestañas: Portada (cartel y promociones), Carta (PDFs y carta en texto), Datos de la sala (horario, teléfono, aparcamiento y transporte) y Estadísticas.
