@@ -233,7 +233,8 @@ abstract class BLV_Hero_Base_Widget extends Widget_Base {
 
 		echo '<div class="blv-vh__media" aria-hidden="true">';
 		if ( $poster ) {
-			echo '<img class="blv-vh__poster" src="' . esc_url( $poster ) . '" alt="" fetchpriority="high" decoding="async">';
+			// Imagen de fondo (cover): en móvil el hero es alto y estrecho, así que la foto se recorta y ocupa unas dos veces el ancho de pantalla.
+			echo blv_be_img( $s['poster'], 'full', array( 'class' => 'blv-vh__poster', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(max-width: 767px) 200vw, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		$id = 'vimeo' === $source ? $this->vimeo_id( $s['vimeo_url'] ?? '' ) : '';
 		if ( $id ) {
