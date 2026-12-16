@@ -570,3 +570,41 @@
         transition: none !important;
     }
 }
+
+/* Fuentes de cada bloque (M5) */
+.blv-history-source,
+.blv-history-copy p.blv-history-source {
+    margin: 1rem 0 0 !important;
+    font-size: 0.8rem !important;
+    line-height: 1.6 !important;
+    color: var(--text-muted) !important;
+}
+
+.blv-history-source a {
+    color: inherit !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px !important;
+}
+
+.blv-history-source a:hover,
+.blv-history-source a:focus-visible {
+    color: var(--accent-gold) !important;
+}
+
+.blv-theme-light .blv-history-copy p.blv-history-source,
+.blv-history-card-copy p.blv-history-source {
+    color: var(--theme-light-muted, #555) !important;
+}
+
+.blv-history-card-copy p.blv-history-source {
+    margin-top: 0.25rem !important;
+    font-size: 0.75rem !important;
+}
+
+.blv-history-curiosity-copy p.blv-history-source {
+    color: rgba(255, 255, 255, 0.62) !important;
+}
+
+.blv-history-curiosity-copy p + p {
+    margin-top: 0.75rem !important;
+}

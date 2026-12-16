@@ -79,6 +79,42 @@ abstract class BLV_Historia_Base_Widget extends Widget_Base {
 		}
 	}
 
+	/**
+	 * Campo de fuentes: una por línea, «Texto | https://enlace».
+	 */
+	protected function sources_control( $id = 'sources', $repeater = null ) {
+		$args = array(
+			'label'       => esc_html__( 'Fuentes', 'bingo-essentials' ),
+			'type'        => Controls_Manager::TEXTAREA,
+			'rows'        => 3,
+			'default'     => '',
+			'label_block' => true,
+			'description' => esc_html__( 'Una por línea: Texto | https://enlace. Se muestran bajo el texto como «Fuente».', 'bingo-essentials' ),
+		);
+		if ( $repeater ) {
+			$repeater->add_control( $id, $args );
+		} else {
+			$this->add_control( $id, $args );
+		}
+	}
+
+	protected function render_sources( $raw ) {
+		$links = array();
+		foreach ( preg_split( '/\r?\n/', trim( (string) $raw ) ) as $line ) {
+			$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+			if ( '' === $parts[0] ) {
+				continue;
+			}
+			$url     = isset( $parts[1] ) ? esc_url( $parts[1] ) : '';
+			$links[] = $url ? '<a href="' . $url . '" target="_blank" rel="noopener">' . esc_html( $parts[0] ) . '</a>' : esc_html( $parts[0] );
+		}
+		if ( ! $links ) {
+			return;
+		}
+		$label = 1 === count( $links ) ? __( 'Fuente:', 'bingo-essentials' ) : __( 'Fuentes:', 'bingo-essentials' );
+		echo '<p class="blv-history-source">' . esc_html( $label ) . ' ' . implode( '; ', $links ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- piezas escapadas arriba.
+	}
+
 	protected function render_shell( $classes, $content_callback ) {
 		echo '<div class="blv-history-widget" data-blv-history-anim="pending">';
 		echo '<section class="' . esc_attr( $classes ) . '">';
@@ -145,6 +181,7 @@ abstract class BLV_Historia_Split_Widget extends BLV_Historia_Base_Widget {
 		}
 		$this->text_control( 'title', esc_html__( 'Titulo', 'bingo-essentials' ), $d['title'], Controls_Manager::TEXT );
 		$this->text_control( 'body', esc_html__( 'Texto', 'bingo-essentials' ), $d['body'] );
+		$this->sources_control();
 		$this->media_control( 'image', esc_html__( 'Imagen', 'bingo-essentials' ), $d['image'] );
 		$this->add_control(
 			'alt',
@@ -173,11 +210,12 @@ abstract class BLV_Historia_Split_Widget extends BLV_Historia_Base_Widget {
 				}
 				echo '<h2>' . esc_html( $s['title'] ) . '</h2>';
 				$this->paragraphs( $s['body'] );
+				$this->render_sources( $s['sources'] ?? '' );
 				echo '</div>';
 				if ( $image ) {
 					echo '<div class="blv-history-image-wrap blv-history-reveal">';
 					echo '<div class="blv-history-image-accent"></div>';
-					echo '<figure class="blv-history-image"><img src="' . esc_url( $image ) . '" alt="' . esc_attr( $s['alt'] ) . '"></figure>';
+					echo '<figure class="blv-history-image">' . blv_be_img( $s['image'], 'large', array( 'alt' => $s['alt'] ?? '', 'sizes' => '(max-width: 1024px) 92vw, 46vw' ) ) . '</figure>'; // phpcs:ignore WordPress.Security.EscapeOutput
 					echo '</div>';
 				}
 				echo '</div>';
@@ -242,7 +280,8 @@ class BLV_Historia_Producciones_Widget extends BLV_Historia_Base_Widget {
 		$repeater->add_control( 'meta', array( 'label' => esc_html__( 'Subtitulo', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Serie de HBO Max', 'label_block' => true ) );
 		$repeater->add_control( 'description', array( 'label' => esc_html__( 'Descripcion', 'bingo-essentials' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 6, 'default' => 'Descripcion de la produccion.' ) );
 		$repeater->add_control( 'image', array( 'label' => esc_html__( 'Imagen', 'bingo-essentials' ), 'type' => Controls_Manager::MEDIA, 'media_types' => array( 'image' ), 'default' => array( 'url' => 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=1200' ) ) );
-		$repeater->add_control( 'alt', array( 'label' => esc_html__( 'Texto alternativo', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Produccion audiovisual', 'label_block' => true ) );
+		$repeater->add_control( 'alt', array( 'label' => esc_html__( 'Texto alternativo', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Sala de Bingo Las Vegas', 'label_block' => true ) );
+		$this->sources_control( 'sources', $repeater );
 
 		$this->add_control(
 			'items',
@@ -264,27 +303,18 @@ class BLV_Historia_Producciones_Widget extends BLV_Historia_Base_Widget {
 			)
 		);
 		$this->text_control( 'curiosity_label', esc_html__( 'Etiqueta', 'bingo-essentials' ), 'Dato curioso fuera de cámaras', Controls_Manager::TEXT );
-		$this->text_control( 'curiosity_text', esc_html__( 'Texto', 'bingo-essentials' ), 'Aunque no fuera para rodar, la sala vivió su momento más cinematográfico e internacional cuando un actor Hollywood, protagonista de Los Juegos del Hambre, acudió a jugar cartones y cenar allí junto a su pareja y un elenco de directores de cine madrileños, logrando captar la atención de toda la prensa cinematográfica del país.' );
+		$this->text_control( 'curiosity_text', esc_html__( 'Texto', 'bingo-essentials' ), 'En octubre de 2019, Josh Hutcherson, protagonista de Los Juegos del Hambre, cenó y jugó al bingo en la sala con Claudia Traisac, Los Javis y otros amigos.' );
+		$this->sources_control( 'curiosity_sources' );
 		$this->end_controls_section();
 	}
 
 	private function default_items() {
 		return array(
-			array( 'number' => '01', 'name' => 'Furia', 'meta' => 'Serie de HBO Max', 'description' => 'La serie original de HBO Max, un thriller dramático protagonizado por rostros icónicos del cine español, eligió expresamente el Bingo Las Vegas como una de sus localizaciones principales en Madrid.', 'image' => array( 'url' => 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=1200' ), 'alt' => 'Furia HBO Max' ),
-			array( 'number' => '02', 'name' => 'Paquita Salas', 'meta' => 'Netflix', 'description' => 'Aunque no se grabaron episodios enteros nuestras mesas, el Bingo Las Vegas sobrevuela el universo de la aclamada serie.', 'image' => array( 'url' => 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&q=80&w=1200' ), 'alt' => 'Paquita Salas Netflix' ),
-			array( 'number' => '03', 'name' => 'Universo Mediaset', 'meta' => 'Telecinco / Cuatro', 'description' => 'Más allá de la ficción pura, el Bingo Las Vegas ha funcionado como un plató de televisión exterior en innumerables ocasiones.', 'image' => array( 'url' => 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=1200' ), 'alt' => 'Telecinco Mediaset' ),
-			array( 'number' => '04', 'name' => 'Cameos en Ficcion Nacional', 'meta' => 'Ficción española', 'description' => 'Bingo Las Vegas se ha ganado un hueco en los guiones españoles de la última década como el bingo de los famosos por excelencia.', 'image' => array( 'url' => 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&q=80&w=1200' ), 'alt' => 'Cameos ficcion nacional' ),
+			array( 'number' => '01', 'name' => 'Furia', 'meta' => 'Serie de HBO Max', 'description' => 'La serie original de HBO Max, un thriller dramático protagonizado por rostros icónicos del cine español, eligió expresamente el Bingo Las Vegas como una de sus localizaciones principales en Madrid.', 'image' => array( 'url' => blv_be_upload_url( '2026/06/imgbingolasvegas.webp' ) ), 'alt' => 'Furia HBO Max' ),
+			array( 'number' => '02', 'name' => 'Paquita Salas', 'meta' => 'Netflix', 'description' => 'Aunque no se grabaron episodios enteros nuestras mesas, el Bingo Las Vegas sobrevuela el universo de la aclamada serie.', 'image' => array( 'url' => blv_be_upload_url( '2026/06/5-scaled.jpg' ) ), 'alt' => 'Paquita Salas Netflix' ),
+			array( 'number' => '03', 'name' => 'Universo Mediaset', 'meta' => 'Telecinco / Cuatro', 'description' => 'Más allá de la ficción pura, el Bingo Las Vegas ha funcionado como un plató de televisión exterior en innumerables ocasiones.', 'image' => array( 'url' => blv_be_upload_url( '2026/06/1-scaled.jpg' ) ), 'alt' => 'Telecinco Mediaset' ),
+			array( 'number' => '04', 'name' => 'Cameos en Ficcion Nacional', 'meta' => 'Ficción española', 'description' => 'Bingo Las Vegas se ha ganado un hueco en los guiones españoles de la última década como el bingo de los famosos por excelencia.', 'image' => array( 'url' => blv_be_upload_url( '2026/09/Bingo-Las-Vegas-RRSS-5.jpg' ) ), 'alt' => 'Cameos ficcion nacional' ),
 		);
-	}
-
-	private function production_fallback_image( $number ) {
-		$fallbacks = array(
-			'01' => 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=1200',
-			'02' => 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&q=80&w=1200',
-			'03' => 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=1200',
-			'04' => 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&q=80&w=1200',
-		);
-		return $fallbacks[ (string) $number ] ?? $fallbacks['01'];
 	}
 
 	protected function render() {
@@ -299,12 +329,11 @@ class BLV_Historia_Producciones_Widget extends BLV_Historia_Base_Widget {
 				echo '</div></div>';
 				echo '<div class="blv-history-grid">';
 				foreach ( $items as $item ) {
-					$fallback_image = $this->production_fallback_image( $item['number'] ?? '' );
-					$image          = ! empty( $item['image']['url'] ) ? $item['image']['url'] : $fallback_image;
+					$has_image = ! empty( $item['image']['url'] );
 					echo '<article class="blv-history-card blv-history-reveal">';
-					echo '<figure class="blv-history-card-visual' . ( empty( $image ) ? ' is-missing' : '' ) . '">';
-					if ( ! empty( $image ) ) {
-						echo '<img src="' . esc_url( $image ) . '" data-fallback-src="' . esc_url( $fallback_image ) . '" alt="' . esc_attr( $item['alt'] ?? '' ) . '" loading="lazy" onerror="if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) { this.src = this.dataset.fallbackSrc; } else { this.closest(\'.blv-history-card-visual\').classList.add(\'is-missing\'); this.remove(); }">';
+					echo '<figure class="blv-history-card-visual' . ( $has_image ? '' : ' is-missing' ) . '">';
+					if ( $has_image ) {
+						echo blv_be_img( $item['image'], 'medium_large', array( 'alt' => $item['alt'] ?? '', 'sizes' => '(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 24vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 					}
 					echo '</figure>';
 					echo '<div class="blv-history-card-head"><span>' . esc_html( $item['number'] ?? '' ) . '</span><h3>' . esc_html( $item['name'] ?? '' );
@@ -313,6 +342,7 @@ class BLV_Historia_Producciones_Widget extends BLV_Historia_Base_Widget {
 					}
 					echo '</h3></div><div class="blv-history-card-copy">';
 					$this->paragraphs( $item['description'] ?? '' );
+					$this->render_sources( $item['sources'] ?? '' );
 					echo '</div></article>';
 				}
 				echo '</div>';
@@ -323,7 +353,8 @@ class BLV_Historia_Producciones_Widget extends BLV_Historia_Base_Widget {
 					if ( ! empty( $s['curiosity_label'] ) ) {
 						echo '<span>' . esc_html( $s['curiosity_label'] ) . '</span>';
 					}
-					echo '<p>' . wp_kses_post( nl2br( esc_html( $s['curiosity_text'] ) ) ) . '</p>';
+					$this->paragraphs( $s['curiosity_text'] );
+					$this->render_sources( $s['curiosity_sources'] ?? '' );
 					echo '</div></aside>';
 				}
 			}
