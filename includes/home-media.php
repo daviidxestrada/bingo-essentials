@@ -121,10 +121,15 @@ add_action( 'admin_post_blv_save_home_media', function () {
 	$ids       = array_map( 'absint', (array) ( $_POST['promo_id'] ?? array() ) );
 	$alts      = array_map( 'sanitize_text_field', array_map( 'wp_unslash', (array) ( $_POST['promo_alt'] ?? array() ) ) );
 
+	// Las imágenes JPG o PNG se guardan con su copia en WebP, más ligera (webp.php).
+	$webp = function ( $id ) {
+		return function_exists( 'blv_be_webp_version' ) ? blv_be_webp_version( $id ) : $id;
+	};
+
 	foreach ( $ids as $i => $id ) {
 		if ( $is_image( $id ) ) {
 			$promos[] = array(
-				'id'  => $id,
+				'id'  => $webp( $id ),
 				'alt' => $alts[ $i ] ?? '',
 			);
 		}
@@ -133,7 +138,7 @@ add_action( 'admin_post_blv_save_home_media', function () {
 	update_option(
 		BLV_BE_HOME_MEDIA_OPTION,
 		array(
-			'poster_id'  => $is_image( $poster_id ) ? $poster_id : 0,
+			'poster_id'  => $is_image( $poster_id ) ? $webp( $poster_id ) : 0,
 			'poster_alt' => sanitize_text_field( wp_unslash( $_POST['poster_alt'] ?? '' ) ),
 			'promos'     => $promos,
 			'updated'    => time(),

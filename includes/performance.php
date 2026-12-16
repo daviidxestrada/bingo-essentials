@@ -195,8 +195,12 @@ function blv_be_mobile_poster_sizes( $id, $meta ) {
 	$x      = (int) round( ( (int) $meta['width'] - $crop_w ) / 2 );
 	$name   = pathinfo( $file, PATHINFO_FILENAME );
 	$new    = array();
+	// Con GD: Imagick no respeta la calidad al guardar WebP en este servidor (webp.php).
+	$editor_for = function () use ( $file ) {
+		return function_exists( 'blv_be_with_gd' ) ? blv_be_with_gd( function () use ( $file ) { return wp_get_image_editor( $file ); }, 62 ) : wp_get_image_editor( $file );
+	};
 	foreach ( array_unique( array( 540, min( 900, $crop_w ) ) ) as $w ) {
-		$editor = wp_get_image_editor( $file );
+		$editor = $editor_for();
 		if ( is_wp_error( $editor ) ) {
 			return array();
 		}
