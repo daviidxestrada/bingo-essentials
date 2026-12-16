@@ -28,7 +28,7 @@
 
         function openLightbox() {
             lastActiveElement = document.activeElement;
-            lightboxImage.src = sourceImage.currentSrc || sourceImage.src;
+            lightboxImage.src = sourceImage.getAttribute('data-full') || sourceImage.currentSrc || sourceImage.src;
             lightboxImage.alt = sourceImage.alt || '';
             lightbox.classList.add(openClass);
             lightbox.setAttribute('aria-hidden', 'false');

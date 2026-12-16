@@ -113,9 +113,9 @@ class BLV_Experiencias_Cards_Widget extends BLV_Visual_Base_Widget {
 		echo '<section class="blv26-exp-widget" aria-label="' . esc_attr__( 'Experiencias de Bingo Las Vegas', 'bingo-essentials' ) . '"><div class="blv26-exp-grid">';
 		foreach ( $cards as $card ) {
 			echo '<article class="blv26-exp-card" tabindex="0">';
-			$image = $this->media_url( $card );
-			if ( $image ) {
-				echo '<img class="blv26-exp-image" src="' . esc_url( $image ) . '" alt="' . esc_attr( $card['alt'] ?? '' ) . '" loading="lazy" decoding="async">';
+			if ( $this->media_url( $card ) ) {
+				// La tarjeta recorta la foto (cover) para llenar su altura: el hueco real es más ancho que la columna.
+				echo blv_be_img( $card['image'], 'large', array( 'class' => 'blv26-exp-image', 'alt' => $card['alt'] ?? '', 'sizes' => '(max-width: 767px) 165vw, (max-width: 1500px) 60vw, 42vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 			echo '<div class="blv26-exp-content">';
 			echo '<h3 class="blv26-exp-title">' . esc_html( $card['title'] ?? '' ) . '</h3>';
@@ -181,7 +181,7 @@ class BLV_Sorteos_Promos_Widget extends BLV_Visual_Base_Widget {
 				$url = wp_get_attachment_image_url( $promo['id'], 'full' );
 				if ( $url ) {
 					$panel[] = array(
-						'image' => array( 'url' => $url ),
+						'image' => array( 'url' => $url, 'id' => (int) $promo['id'] ),
 						'alt'   => '' !== $promo['alt'] ? $promo['alt'] : get_post_meta( $promo['id'], '_wp_attachment_image_alt', true ),
 					);
 				}
@@ -198,8 +198,8 @@ class BLV_Sorteos_Promos_Widget extends BLV_Visual_Base_Widget {
 				continue;
 			}
 			$alt = $item['alt'] ?? '';
-			echo '<button class="blv26-sp-card" type="button" data-blv26-sp-src="' . esc_url( $image ) . '" data-blv26-sp-alt="' . esc_attr( $alt ) . '" aria-label="' . esc_attr( sprintf( __( 'Ver %s', 'bingo-essentials' ), $alt ) ) . '">';
-			echo '<img class="blv26-sp-image" src="' . esc_url( $image ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
+			echo '<button class="blv26-sp-card" type="button" data-blv26-sp-src="' . esc_url( blv_be_img_full_url( $item['image'] ) ) . '" data-blv26-sp-alt="' . esc_attr( $alt ) . '" aria-label="' . esc_attr( sprintf( __( 'Ver %s', 'bingo-essentials' ), $alt ) ) . '">';
+			echo blv_be_img( $item['image'], 'medium_large', array( 'class' => 'blv26-sp-image', 'alt' => $alt, 'sizes' => '(max-width: 767px) 50vw, (max-width: 1200px) 33vw, 25vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 			echo '</button>';
 		}
 		echo '</div><div class="blv26-sp-lightbox" data-blv26-sp-lightbox role="dialog" aria-modal="true" aria-hidden="true"><div class="blv26-sp-lightbox-dialog"><button class="blv26-sp-lightbox-close" type="button" data-blv26-sp-close aria-label="' . esc_attr__( 'Cerrar imagen', 'bingo-essentials' ) . '">' . blv_be_icon( 'x' ) . '</button><img class="blv26-sp-lightbox-image" data-blv26-sp-image src="" alt=""></div></div></section>';
@@ -280,7 +280,7 @@ class BLV_Partidas_Especiales_Widget extends BLV_Visual_Base_Widget {
 	protected function render() {
 		$s              = $this->get_settings_for_display();
 		$title_id       = 'blv26-premios-title-' . $this->get_id();
-		$image          = ! empty( $s['poster']['url'] ) ? $s['poster']['url'] : blv_be_upload_url( '2026/06/premios.jpg' );
+		$image          = ! empty( $s['poster']['url'] ) ? $s['poster'] : blv_be_upload_url( '2026/06/premios.jpg' );
 		$alt            = ! empty( $s['poster_alt'] ) ? $s['poster_alt'] : __( 'Cartel de partidas especiales de Bingo Las Vegas', 'bingo-essentials' );
 		$lightbox_label = ! empty( $s['lightbox_label'] ) ? $s['lightbox_label'] : __( 'Cartel ampliado de partidas especiales', 'bingo-essentials' );
 
@@ -288,7 +288,7 @@ class BLV_Partidas_Especiales_Widget extends BLV_Visual_Base_Widget {
 			$panel     = blv_be_home_media();
 			$panel_url = $panel['poster_id'] ? wp_get_attachment_image_url( $panel['poster_id'], 'full' ) : '';
 			if ( $panel_url ) {
-				$image = $panel_url;
+				$image = (int) $panel['poster_id'];
 				if ( '' !== $panel['poster_alt'] ) {
 					$alt = $panel['poster_alt'];
 				}
@@ -304,7 +304,7 @@ class BLV_Partidas_Especiales_Widget extends BLV_Visual_Base_Widget {
 		echo '</div>';
 		echo '<figure class="blv26-premios-poster-wrap"><div class="blv26-premios-poster-stage">';
 		echo '<button class="blv26-premios-poster-button" type="button" data-blv26-premios-open aria-label="' . esc_attr__( 'Ampliar cartel de partidas especiales', 'bingo-essentials' ) . '">';
-		echo '<img class="blv26-premios-poster" src="' . esc_url( $image ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
+		echo blv_be_img( $image, 'large', array( 'class' => 'blv26-premios-poster', 'alt' => $alt, 'sizes' => '(max-width: 767px) 85vw, 460px', 'data-full' => blv_be_img_full_url( $image ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '</button>';
 		echo '</div></figure>';
 		echo '</div>';
