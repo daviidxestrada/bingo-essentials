@@ -44,6 +44,10 @@
     --blv-hd-ease: cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     width: 100%;
+    /* El menú oculto en modo hamburguesa se sigue midiendo a ancho completo:
+       sin este recorte ensanchaba la página en móvil (scroll lateral y los
+       elementos fijos, como el aviso de cookies, quedaban fuera de pantalla). */
+    overflow-x: clip;
     color: var(--blv-hd-white);
     font-family: 'Open Sans', sans-serif;
     background: var(--blv-hd-green);

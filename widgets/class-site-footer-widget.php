@@ -342,6 +342,10 @@ class BLV_Site_Footer_Widget extends Widget_Base {
 					$current = $this->is_current( $item['link']['url'] );
 					echo '<li><a class="blv-ft__link' . ( $current ? ' is-active' : '' ) . '"' . $this->link_attrs( $item['link'] ) . ( $current ? ' aria-current="page"' : '' ) . '>' . esc_html( $item['text'] ) . '</a></li>';
 				}
+				// Retirar o cambiar el consentimiento desde cualquier página (gestor de cookies).
+				if ( 'legal' === $key && function_exists( 'blv_be_consent_markup' ) ) {
+					echo '<li><button type="button" class="blv-ft__link blv-ft__link--btn" data-blv-consent-open>' . esc_html__( 'Configurar cookies', 'bingo-essentials' ) . '</button></li>';
+				}
 				echo '</ul></div>';
 			}
 			echo '</nav>';

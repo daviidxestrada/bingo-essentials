@@ -389,88 +389,28 @@ class BLV_Politica_Cookies_Widget extends BLV_Legal_Base_Widget {
 	public function get_icon() { return 'eicon-cog'; }
 	public function get_script_depends() { return array(); }
 
-	private function default_rows() {
-		return array(
-			array( 'name' => 'Sesión', 'purpose' => 'Registrar las entradas de datos del usuario en la web. Propietario: Las Vegas Juegos de España, S.A.', 'when' => 'Cuando el usuario rellena un formulario' ),
-			array( 'name' => 'Autenticación de usuarios', 'purpose' => 'Identificarle como usuario registrado y permitirle la navegación por los distintos contenidos. Propietario: Las Vegas Juegos de España, S.A.', 'when' => 'Únicamente mientras dure la sesión' ),
-			array( 'name' => 'Plug-in de redes sociales', 'purpose' => 'Permitir al usuario compartir contenidos con miembros de una determinada red social. Propietario: Red social que pone la cookie (Twitter Inc., Facebook Inc., …)', 'when' => 'Cuando hay algún plugin o botón de compartir en alguna red social' ),
-			array( 'name' => 'Google Analytics', 'purpose' => 'Para realizar las estadísticas de uso de la web y conocer el nivel de recurrencia de los visitantes y los contenidos más interesantes.', 'when' => 'Cuando accede a la página' ),
-			array( 'name' => 'Google Fonts', 'purpose' => 'Para una representación uniforme de las fuentes. El navegador carga las fuentes web requeridas estableciendo una conexión directa con los servidores de Google.', 'when' => 'Cuando accede a la página' ),
-			array( 'name' => 'iThemes Security', 'purpose' => 'Algunos formularios requieren el servicio reCAPTCHA de Google. Si acepta su uso, se crea una cookie que almacena su consentimiento durante treinta días.', 'when' => 'Cuando accede a la página' ),
-		);
-	}
-
+	/**
+	 * El contenido sale del gestor de cookies (includes/consent.php): la
+	 * tabla siempre coincide con lo que la web usa de verdad. Los ajustes
+	 * antiguos (tabla manual, iThemes, Sucuri...) ya no se muestran.
+	 */
 	protected function register_controls() {
-		$this->start_controls_section( 'intro', array( 'label' => esc_html__( 'Cabecera e intro', 'bingo-essentials' ) ) );
+		$this->start_controls_section( 'intro', array( 'label' => esc_html__( 'Cabecera', 'bingo-essentials' ) ) );
 		$this->text_control( 'title', esc_html__( 'Título principal', 'bingo-essentials' ), 'Política de Cookies', Controls_Manager::TEXT );
-		$this->text_control( 'intro_text', esc_html__( 'Intro', 'bingo-essentials' ), 'Nuestra página web utiliza cookies, pequeños ficheros de datos que se generan en el ordenador del usuario y que nos permiten obtener la siguiente información:' );
-		$this->text_control( 'intro_list', esc_html__( 'Lista intro', 'bingo-essentials' ), "La fecha y hora de la última vez que el usuario visitó nuestro web.\nElementos de seguridad que intervienen en el control de acceso a las áreas restringidas." );
-		$this->end_controls_section();
-
-		$this->start_controls_section( 'table', array( 'label' => esc_html__( 'Tabla de cookies', 'bingo-essentials' ) ) );
-		$this->text_control( 'table_title', esc_html__( 'Título', 'bingo-essentials' ), 'Tipos de cookies utilizadas', Controls_Manager::TEXT );
-		$rep = new Repeater();
-		$rep->add_control( 'name', array( 'label' => esc_html__( 'Nombre', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Cookie', 'label_block' => true ) );
-		$rep->add_control( 'purpose', array( 'label' => esc_html__( 'Finalidad', 'bingo-essentials' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 4, 'default' => 'Finalidad.' ) );
-		$rep->add_control( 'when', array( 'label' => esc_html__( 'Cuándo', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Cuando accede a la página', 'label_block' => true ) );
-		$this->add_control( 'cookie_rows', array( 'label' => esc_html__( 'Cookies', 'bingo-essentials' ), 'type' => Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'title_field' => '{{{ name }}}', 'default' => $this->default_rows() ) );
-		$this->end_controls_section();
-
-		$this->start_controls_section( 'sections', array( 'label' => esc_html__( 'Secciones', 'bingo-essentials' ) ) );
-		$this->text_control( 'security_title', esc_html__( 'Registros - título', 'bingo-essentials' ), 'Registros de seguridad', Controls_Manager::TEXT );
-		$this->text_control( 'security_text', esc_html__( 'Registros - texto', 'bingo-essentials' ), 'La dirección IP de los visitantes, la identificación de usuario de los usuarios que iniciaron sesión y el nombre de usuario de los intentos de inicio de sesión se registran de forma condicional para detectar actividad maliciosa y proteger el sitio. Esta información se conserva durante <strong>180 días</strong>.' );
-		$this->text_control( 'share_title', esc_html__( 'Compartimos - título', 'bingo-essentials' ), 'Con quién compartimos tus datos', Controls_Manager::TEXT );
-		$this->text_control( 'share_list', esc_html__( 'Compartimos - lista', 'bingo-essentials' ), "Algunos formularios requieren el servicio <strong>reCAPTCHA de Google</strong>, sujeto a su política de privacidad y términos de uso.\nEl <strong>SiteCheck de Sucuri</strong> analiza el sitio en busca de malware y vulnerabilidades. No se envía información personal a Sucuri.\n<strong>iThemes Security</strong> extrae datos de wordpress.org, ithemes.com y amazonaws.com para garantizar la integridad del archivo. No se envían datos personales.\nAl ejecutar Security Check, se contacta a ithemes.com para determinar si el sitio admite TLS/SSL. Las solicitudes incluyen únicamente la URL del sitio." );
-		$this->text_control( 'manage_title', esc_html__( 'Gestión - título', 'bingo-essentials' ), 'Cómo gestionar las cookies', Controls_Manager::TEXT );
-		$this->text_control( 'manage_text', esc_html__( 'Gestión - texto', 'bingo-essentials' ), "El usuario puede impedir la generación de cookies mediante la configuración de su navegador. Sin embargo, la empresa no se responsabiliza de que la desactivación impida el buen funcionamiento de la página.\n\nPara permitir, conocer, bloquear o eliminar las cookies instaladas en tu equipo:" );
-		$this->end_controls_section();
-
-		$this->start_controls_section( 'highlight', array( 'label' => esc_html__( 'Caja destacada', 'bingo-essentials' ) ) );
-		$this->text_control( 'highlight_1_label', esc_html__( 'Bloque 1 - etiqueta', 'bingo-essentials' ), 'Cuánto tiempo conservamos tus datos', Controls_Manager::TEXT );
-		$this->text_control( 'highlight_1_text', esc_html__( 'Bloque 1 - texto', 'bingo-essentials' ), 'Los registros de seguridad se conservan durante <strong>180 días</strong>.' );
-		$this->text_control( 'highlight_2_label', esc_html__( 'Bloque 2 - etiqueta', 'bingo-essentials' ), 'Dónde enviamos tus datos', Controls_Manager::TEXT );
-		$this->text_control( 'highlight_2_text', esc_html__( 'Bloque 2 - texto', 'bingo-essentials' ), 'La dirección IP de los visitantes que intentan iniciar sesión se comparte con un servicio de ithemes.com para proteger el sitio contra ataques distribuidos de fuerza bruta.' );
-		$this->end_controls_section();
-
-		$this->start_controls_section( 'browsers', array( 'label' => esc_html__( 'Enlaces navegadores', 'bingo-essentials' ) ) );
-		$link = new Repeater();
-		$link->add_control( 'label', array( 'label' => esc_html__( 'Nombre', 'bingo-essentials' ), 'type' => Controls_Manager::TEXT, 'default' => 'Navegador', 'label_block' => true ) );
-		$link->add_control( 'url', array( 'label' => esc_html__( 'URL', 'bingo-essentials' ), 'type' => Controls_Manager::URL, 'default' => array( 'url' => '#' ) ) );
-		$this->add_control( 'browser_links', array( 'label' => esc_html__( 'Enlaces', 'bingo-essentials' ), 'type' => Controls_Manager::REPEATER, 'fields' => $link->get_controls(), 'title_field' => '{{{ label }}}', 'default' => array(
-			array( 'label' => 'Firefox', 'url' => array( 'url' => 'https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias' ) ),
-			array( 'label' => 'Chrome', 'url' => array( 'url' => 'https://support.google.com/chrome/bin/answer.py?hl=es&answer=95647' ) ),
-			array( 'label' => 'Internet Explorer', 'url' => array( 'url' => 'https://support.microsoft.com/es-es/help/17442/windows-internet-explorer-delete-manage-cookies' ) ),
-			array( 'label' => 'Edge', 'url' => array( 'url' => 'https://privacy.microsoft.com/es-es/windows-10-microsoft-edge-and-privacy' ) ),
-			array( 'label' => 'Safari', 'url' => array( 'url' => 'https://support.apple.com/kb/ph21411?locale=es_ES' ) ),
-			array( 'label' => 'Opera', 'url' => array( 'url' => 'http://help.opera.com/Windows/12.10/es-ES/cookies.html' ) ),
-		) ) );
+		$this->add_control( 'consent_note', array(
+			'type' => Controls_Manager::RAW_HTML,
+			'raw'  => esc_html__( 'El texto y la tabla de cookies se generan desde el gestor de cookies del plugin (includes/consent.php), para que siempre coincidan con los servicios reales de la web.', 'bingo-essentials' ),
+			'content_classes' => 'elementor-descriptor',
+		) );
 		$this->end_controls_section();
 	}
 
 	protected function render() {
-		$s = $this->get_settings_for_display();
-		echo '<div class="blv-cookies"><h1 class="blv-cookies-h1">' . esc_html( $s['title'] ?? '' ) . '</h1>';
-		echo '<div class="blv-cookies-intro">';
-		$this->paragraphs( $s['intro_text'] ?? '', 'blv-cookies-body' );
-		$this->list_from_lines( $s['intro_list'] ?? '', 'blv-cookies-list' );
-		echo '</div><div class="blv-cookies-section"><h2 class="blv-cookies-title">' . esc_html( $s['table_title'] ?? '' ) . '</h2><div class="blv-cookies-table-wrap"><table class="blv-cookies-table"><thead><tr><th>Nombre</th><th>Finalidad</th><th>Cuándo</th></tr></thead><tbody>';
-		foreach ( ( $s['cookie_rows'] ?? $this->default_rows() ) as $row ) {
-			echo '<tr><td><strong>' . esc_html( $row['name'] ?? '' ) . '</strong></td><td>' . wp_kses_post( $row['purpose'] ?? '' ) . '</td><td>' . wp_kses_post( $row['when'] ?? '' ) . '</td></tr>';
+		$s     = $this->get_settings_for_display();
+		$title = trim( (string) ( $s['title'] ?? '' ) );
+		if ( function_exists( 'blv_be_consent_policy_html' ) ) {
+			echo blv_be_consent_policy_html( '' !== $title ? $title : 'Política de Cookies' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado al construirlo.
 		}
-		echo '</tbody></table></div></div>';
-		echo '<div class="blv-cookies-section"><h2 class="blv-cookies-title">' . esc_html( $s['security_title'] ?? '' ) . '</h2>';
-		$this->paragraphs( $s['security_text'] ?? '', 'blv-cookies-body' );
-		echo '</div><div class="blv-cookies-section"><h2 class="blv-cookies-title">' . esc_html( $s['share_title'] ?? '' ) . '</h2>';
-		$this->list_from_lines( $s['share_list'] ?? '', 'blv-cookies-list' );
-		echo '</div><div class="blv-cookies-section blv-cookies-highlight"><div class="blv-cookies-highlight-grid"><div><p class="blv-cookies-label">' . esc_html( $s['highlight_1_label'] ?? '' ) . '</p><p class="blv-cookies-body" style="margin:0 !important;">' . wp_kses_post( $s['highlight_1_text'] ?? '' ) . '</p></div><div><p class="blv-cookies-label">' . esc_html( $s['highlight_2_label'] ?? '' ) . '</p><p class="blv-cookies-body" style="margin:0 !important;">' . wp_kses_post( $s['highlight_2_text'] ?? '' ) . '</p></div></div></div>';
-		echo '<div class="blv-cookies-section"><h2 class="blv-cookies-title">' . esc_html( $s['manage_title'] ?? '' ) . '</h2>';
-		$this->paragraphs( $s['manage_text'] ?? '', 'blv-cookies-body' );
-		echo '<ul class="blv-cookies-browsers">';
-		foreach ( ( $s['browser_links'] ?? array() ) as $link ) {
-			$url = $link['url']['url'] ?? '#';
-			echo '<li><a class="blv-cookies-link"' . $this->external_link_attrs( $url ) . '>' . esc_html( $link['label'] ?? '' ) . '</a></li>';
-		}
-		echo '</ul></div></div>';
 	}
 }
 
