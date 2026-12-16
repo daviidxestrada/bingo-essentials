@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Bingo Essentials
  * Description:        Widgets esenciales de Elementor para Bingo Las Vegas: Dónde Estamos, Nuestra Historia, bloques visuales y páginas legales.
- * Version:           1.0.42
+ * Version:           1.0.43
  * Author:            Bingo Las Vegas
  * Text Domain:       bingo-essentials
  * Requires Plugins:  elementor
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No acceso directo.
 }
 
-define( 'BLV_BE_VERSION', '1.0.42' );
+define( 'BLV_BE_VERSION', '1.0.43' );
 define( 'BLV_BE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BLV_BE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -43,6 +43,7 @@ require_once BLV_BE_PATH . 'includes/business-info.php';
 require_once BLV_BE_PATH . 'includes/carta-text.php';
 require_once BLV_BE_PATH . 'includes/redirects.php';
 require_once BLV_BE_PATH . 'includes/schema.php';
+require_once BLV_BE_PATH . 'includes/page-cache.php';
 
 /**
  * Actualizaciones desde GitHub.

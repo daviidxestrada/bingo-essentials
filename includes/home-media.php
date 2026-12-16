@@ -190,6 +190,9 @@ function blv_be_home_media_flush_cache() {
 		delete_post_meta( $front, '_elementor_element_cache' );
 		clean_post_cache( $front );
 	}
+	if ( function_exists( 'blv_be_page_cache_flush' ) ) {
+		blv_be_page_cache_flush();
+	}
 }
 
 /**
