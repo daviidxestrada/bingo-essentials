@@ -52,6 +52,11 @@
 
 /* !important: Elementor fija ".elementor img { height: auto }" y la foto
    dejaría de cubrir la sección en pantallas estrechas. */
+/* La foto puede ir dentro de <picture> (recorte vertical para móvil). */
+.blv-vh .blv-vh__picture {
+    display: contents;
+}
+
 .blv-vh .blv-vh__poster,
 .blv-vh .blv-vh__video {
     position: absolute;

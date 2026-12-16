@@ -233,12 +233,20 @@ abstract class BLV_Hero_Base_Widget extends Widget_Base {
 
 		echo '<div class="blv-vh__media" aria-hidden="true">';
 		if ( $poster ) {
-			// Imagen de fondo (cover): en móvil el hero es alto y estrecho, así que la foto se recorta y ocupa unas dos veces el ancho de pantalla.
-			echo blv_be_img( $s['poster'], 'full', array( 'class' => 'blv-vh__poster', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(max-width: 767px) 200vw, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			// Imagen de fondo (cover). En móvil el hero es alto y estrecho: se sirve un recorte vertical ligero
+			// (performance.php); sin él, la foto apaisada ocupa unas dos veces el ancho de pantalla.
+			$img    = blv_be_img( $s['poster'], 'full', array( 'class' => 'blv-vh__poster', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async', 'sizes' => '(max-width: 767px) 200vw, 100vw' ) );
+			$mobile = function_exists( 'blv_be_mobile_poster_srcset' ) ? blv_be_mobile_poster_srcset( $s['poster'] ) : '';
+			if ( '' !== $mobile ) {
+				$img = '<picture class="blv-vh__picture"><source media="(max-width: 767px)" type="image/webp" srcset="' . esc_attr( $mobile ) . '" sizes="120vw">' . $img . '</picture>';
+			}
+			echo $img; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		$id = 'vimeo' === $source ? $this->vimeo_id( $s['vimeo_url'] ?? '' ) : '';
 		if ( $id ) {
-			echo '<iframe class="blv-vh__video blv-vh__video--vimeo" src="https://player.vimeo.com/video/' . esc_attr( $id ) . '?background=1&autoplay=1&loop=1&muted=1&playsinline=1&dnt=1" title="" tabindex="-1" allow="autoplay; fullscreen; picture-in-picture"></iframe>';
+			// El reproductor de Vimeo (más de 300 KB de JavaScript) se pone en marcha cuando la página
+			// ya está pintada: video-hero.js copia data-src en src. Mientras, se ve la foto.
+			echo '<iframe class="blv-vh__video blv-vh__video--vimeo" data-src="https://player.vimeo.com/video/' . esc_attr( $id ) . '?background=1&autoplay=1&loop=1&muted=1&playsinline=1&dnt=1" title="" tabindex="-1" allow="autoplay; fullscreen; picture-in-picture"></iframe>';
 		} elseif ( 'file' === $source && ! empty( $s['video_file']['url'] ) ) {
 			echo '<video class="blv-vh__video" src="' . esc_url( $s['video_file']['url'] ) . '"' . ( $poster ? ' poster="' . esc_url( $poster ) . '"' : '' ) . ' autoplay muted loop playsinline preload="auto"></video>';
 		}

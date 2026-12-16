@@ -124,6 +124,37 @@
         });
     }
 
+    // El reproductor de Vimeo pesa más de 300 KB: arranca cuando la página ya
+    // está pintada. Con ahorro de datos o conexión 2G se queda la foto.
+    function startVideo(iframe) {
+        var src = iframe.getAttribute('data-src');
+        if (!src || iframe.getAttribute('src')) {
+            return;
+        }
+        var conn = navigator.connection;
+        if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) {
+            return;
+        }
+        iframe.setAttribute('src', src);
+    }
+
+    function whenSettled(fn) {
+        var run = function () {
+            window.setTimeout(function () {
+                if (window.requestIdleCallback) {
+                    window.requestIdleCallback(fn, { timeout: 2000 });
+                } else {
+                    fn();
+                }
+            }, 800);
+        };
+        if (document.readyState === 'complete') {
+            run();
+        } else {
+            window.addEventListener('load', run, { once: true });
+        }
+    }
+
     function init(root) {
         if (!root || root.__blvInit) {
             return;
@@ -133,8 +164,11 @@
         var iframe = root.querySelector('.blv-vh__video--vimeo');
         if (iframe) {
             iframe.addEventListener('load', function () {
-                window.setTimeout(function () { root.classList.add('is-video-ready'); }, 600);
+                if (iframe.getAttribute('src')) {
+                    window.setTimeout(function () { root.classList.add('is-video-ready'); }, 600);
+                }
             });
+            whenSettled(function () { startVideo(iframe); });
         }
 
         if (!root.classList.contains('is-pre')) {
