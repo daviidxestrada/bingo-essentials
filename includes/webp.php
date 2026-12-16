@@ -7,8 +7,10 @@
  * imagen de la biblioteca, con el mismo texto alternativo) y la web usa esa.
  * El original se queda en la biblioteca.
  *
- * En este servidor Imagick no respeta la calidad al guardar WebP, así que la
- * conversión se hace siempre con GD.
+ * Al cambiar de formato (JPG o PNG a WebP), WordPress vuelve a su calidad por
+ * defecto e ignora set_quality(): la calidad se fija con el filtro
+ * wp_editor_set_quality. Se usa GD para que el resultado no dependa de la
+ * versión de Imagick del servidor.
  *
  * @package BingoEssentials
  */
