@@ -183,7 +183,7 @@ function blv_be_consent_markup() {
 		$html .= '</li>';
 	}
 	$html .= '</ul>';
-	$html .= '<p class="blv-cc__note"><strong>Visitas sin cookies.</strong> Contamos las visitas con WP Statistics sin instalar cookies: tu dirección IP se cifra y nunca se guarda tal cual.</p>';
+	$html .= '<p class="blv-cc__note"><strong>Visitas sin cookies.</strong> Contamos las visitas en nuestro propio servidor, sin cookies y sin guardar tu dirección IP ni nada que te identifique. Si tu navegador pide «no rastrear», no contamos tu visita.</p>';
 	$html .= '</div>';
 	$html .= '<div class="blv-cc__panel-foot">';
 	$html .= '<div class="blv-cc__actions">';
@@ -306,7 +306,9 @@ function blv_be_consent_policy_html( $title = 'Política de Cookies' ) {
 	$h .= '</div>';
 
 	$h .= '<div class="blv-cookies-section"><h2 class="blv-cookies-title">Medición de visitas sin cookies</h2>';
-	$h .= $p( 'Contamos cuántas personas visitan cada página con WP Statistics, instalado en nuestro propio servidor. No instala cookies ni envía datos a terceros: la dirección IP se cifra (hash) y se anonimiza, y nunca se guarda completa.' );
+	$h .= $p( 'Para saber cuánta gente visita la web y qué le resulta útil, contamos las visitas en nuestro propio servidor, sin cookies y sin enviar nada a terceros. Cada página que abres suma uno a unos totales por día: la página, la web o la app desde la que llegas (por ejemplo, Google o Instagram), si usas móvil, ordenador o tableta, y los clics en algunos botones, como «Cómo llegar» o el teléfono. No guardamos tu dirección IP ni ningún identificador, así que esos totales no se pueden relacionar contigo. Se borran a los dos años.' );
+	$h .= $p( 'No contamos tu visita si tu navegador envía la señal «no rastrear» (Do Not Track o Global Privacy Control).' );
+	$h .= $p( 'Además, WP Statistics, instalado también en nuestro servidor, cuenta las visitas sin cookies: la dirección IP se cifra (hash) y se anonimiza, y nunca se guarda completa.' );
 	$h .= '</div>';
 
 	$h .= '<div class="blv-cookies-section"><h2 class="blv-cookies-title">Servicios de terceros</h2>';

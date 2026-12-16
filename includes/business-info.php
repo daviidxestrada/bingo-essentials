@@ -7,7 +7,9 @@
  * Google. Si cambia el horario, se cambia aquí.
  *
  * Pendiente de confirmar por el cliente: teléfono y horario de domingo.
- * Mientras no estén, no se muestran.
+ * Mientras no estén, no se muestran. Desde la 1.0.46 el equipo puede
+ * cambiar teléfono, horario, aparcamiento y transporte en el Portal del
+ * Bingo (includes/portal.php); estos valores quedan como punto de partida.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -48,6 +50,11 @@ function blv_be_business_info() {
 			),
 		),
 	);
+
+	// Lo que el equipo guarda en «Datos de la sala» del Portal del Bingo.
+	if ( function_exists( 'blv_be_sala_apply' ) ) {
+		$info = blv_be_sala_apply( $info );
+	}
 
 	/**
 	 * Permite ajustar los datos sin tocar el plugin.

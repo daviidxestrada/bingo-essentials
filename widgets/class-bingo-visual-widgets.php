@@ -452,6 +452,10 @@ class BLV_Carta_Widget extends BLV_Visual_Base_Widget {
 	protected function render() {
 		$s   = $this->get_settings_for_display();
 		$uid = $this->get_id();
+		// Lo que el equipo guarda en el Portal del Bingo manda sobre lo puesto en Elementor.
+		if ( function_exists( 'blv_be_carta_apply' ) ) {
+			$s = blv_be_carta_apply( $s );
+		}
 
 		echo '<section class="blv26pdf-widget" data-blv26pdf-widget data-pdf-carta-url="' . esc_url( $this->pdf_url( $s, 'carta_pdf' ) ) . '" data-pdf-bebidas-url="' . esc_url( $this->pdf_url( $s, 'bebidas_pdf' ) ) . '" data-pdf-alergenos-url="' . esc_url( $this->pdf_url( $s, 'alergenos_pdf' ) ) . '">';
 		echo '<div class="blv26pdf-shell">';

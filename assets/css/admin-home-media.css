@@ -1,5 +1,5 @@
 /* =============================================================
-   BINGO LAS VEGAS – PANEL "FOTOS HOME" (wp-admin)
+   BINGO LAS VEGAS – PORTAL DEL BINGO (wp-admin), base y pestaña Portada
    Mismo sistema visual que la web: verde de sala, oro, fucsia,
    Libre Bodoni para titulares y Open Sans para el resto.
    ============================================================= */
@@ -48,10 +48,7 @@
     font-family: var(--hm-body);
     font-size: 15px;
     line-height: 1.55;
-    background:
-        radial-gradient(circle at 12% 0%, rgba(253, 179, 20, 0.12), transparent 32%),
-        radial-gradient(circle at 92% 18%, rgba(206, 0, 70, 0.14), transparent 30%),
-        var(--hm-green);
+    background: var(--hm-green);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -86,17 +83,6 @@
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.01em;
-}
-
-.blv-hm-title::after {
-    content: '';
-    display: block;
-    width: 96px;
-    height: 4px;
-    margin-top: 18px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #ff2a73 0%, var(--hm-fuchsia) 52%, #8e0031 100%);
-    box-shadow: 0 6px 18px rgba(206, 0, 70, 0.32);
 }
 
 .blv-hm-sub {
@@ -220,11 +206,9 @@
 }
 
 .blv-hm-label {
-    color: var(--hm-gold);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .blv-hm .blv-hm-field input[type="text"] {
@@ -273,13 +257,11 @@
     min-height: 46px;
     padding: 0 22px;
     border: 0;
-    border-radius: 4px;
+    border-radius: 999px;
     font-family: var(--hm-body);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-size: 14px;
+    font-weight: 700;
     line-height: 1;
-    text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.25s ease, transform 0.25s var(--hm-ease), box-shadow 0.25s ease;
@@ -376,11 +358,9 @@
     padding: 12px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 20px;
-    background:
-        radial-gradient(circle at 82% 4%, rgba(253, 179, 20, 0.17), rgba(253, 179, 20, 0) 30%),
-        linear-gradient(180deg, #0a2e05 0%, var(--hm-ink) 100%);
-    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    background: var(--hm-ink);
+    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
     cursor: pointer;
     transition: border-color 0.3s ease;
 }
@@ -393,7 +373,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 12px;
+    border-radius: 2px;
     object-fit: contain;
     transition: transform 0.6s var(--hm-ease);
 }
@@ -443,7 +423,7 @@
     margin: 0;
     padding: 12px 12px 14px;
     border: 1px solid var(--hm-line);
-    border-radius: 24px;
+    border-radius: 4px;
     background: var(--hm-ink);
     counter-increment: blv-hm-promo;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -466,7 +446,7 @@
     position: relative;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 2px;
     background: var(--hm-surface);
     cursor: grab;
 }
@@ -487,7 +467,7 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    border-radius: 8px;
+    border-radius: 4px;
     background: rgba(2, 13, 0, 0.78);
     color: var(--hm-white);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
@@ -536,7 +516,7 @@
 
 .blv-hm-promo-placeholder {
     border: 2px dashed rgba(253, 179, 20, 0.55);
-    border-radius: 24px;
+    border-radius: 4px;
     background: rgba(253, 179, 20, 0.05);
     list-style: none;
 }
@@ -547,7 +527,7 @@
     min-height: 180px;
     padding: 24px;
     border: 1px dashed rgba(253, 179, 20, 0.45);
-    border-radius: 24px;
+    border-radius: 4px;
     color: var(--hm-muted);
     text-align: center;
 }

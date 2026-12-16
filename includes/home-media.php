@@ -15,8 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'BLV_BE_HOME_MEDIA_OPTION', 'blv_be_home_media' );
 define( 'BLV_BE_HOME_MEDIA_CAP', 'blv_manage_home_media' );
-define( 'BLV_BE_HOME_MEDIA_PAGE', 'blv-fotos-home' );
-define( 'BLV_BE_ROLES_VERSION', '1' );
+define( 'BLV_BE_HOME_MEDIA_PAGE', 'blv-portal' );
+define( 'BLV_BE_ROLES_VERSION', '2' );
 
 /**
  * Datos guardados en el panel, normalizados.
@@ -63,7 +63,7 @@ function blv_be_home_media_roles() {
 	remove_role( 'blv_marketing' );
 	add_role(
 		'blv_marketing',
-		__( 'Marketing (Fotos Home)', 'bingo-essentials' ),
+		__( 'Gestor del bingo', 'bingo-essentials' ),
 		array(
 			'read'                => true,
 			'upload_files'        => true,
@@ -79,38 +79,6 @@ function blv_be_is_marketing_user( $user = null ) {
 	$user = $user ? $user : wp_get_current_user();
 	return $user && in_array( 'blv_marketing', (array) $user->roles, true );
 }
-
-/**
- * Menú del panel.
- */
-add_action( 'admin_menu', function () {
-	$hook = add_menu_page(
-		__( 'Fotos de la Home', 'bingo-essentials' ),
-		__( 'Fotos Home', 'bingo-essentials' ),
-		BLV_BE_HOME_MEDIA_CAP,
-		BLV_BE_HOME_MEDIA_PAGE,
-		'blv_be_home_media_render_page',
-		'dashicons-format-gallery',
-		3
-	);
-
-	add_action( 'admin_enqueue_scripts', function ( $current ) use ( $hook ) {
-		if ( $current !== $hook ) {
-			return;
-		}
-		wp_enqueue_media();
-		wp_enqueue_style( 'blv-be-home-media-fonts', BLV_BE_URL . 'assets/fonts/fonts.css', array(), BLV_BE_VERSION );
-		wp_enqueue_style( 'blv-be-home-media', BLV_BE_URL . 'assets/css/admin-home-media.css', array( 'blv-be-home-media-fonts' ), BLV_BE_VERSION );
-		wp_enqueue_script( 'blv-be-home-media', BLV_BE_URL . 'assets/js/admin-home-media.js', array( 'jquery', 'jquery-ui-sortable' ), BLV_BE_VERSION, true );
-	} );
-
-	// Marketing solo necesita el panel y la biblioteca de medios.
-	if ( blv_be_is_marketing_user() ) {
-		remove_menu_page( 'index.php' );
-		remove_menu_page( 'edit-comments.php' );
-		remove_menu_page( 'tools.php' );
-	}
-}, 20 );
 
 add_filter( 'admin_body_class', function ( $classes ) {
 	$screen = get_current_screen();
@@ -176,7 +144,7 @@ add_action( 'admin_post_blv_save_home_media', function () {
 
 	blv_be_home_media_flush_cache();
 
-	wp_safe_redirect( add_query_arg( 'blv-saved', '1', admin_url( 'admin.php?page=' . BLV_BE_HOME_MEDIA_PAGE ) ) );
+	wp_safe_redirect( add_query_arg( array( 'tab' => 'portada', 'blv-saved' => '1' ), admin_url( 'admin.php?page=' . BLV_BE_HOME_MEDIA_PAGE ) ) );
 	exit;
 } );
 
@@ -238,7 +206,7 @@ function blv_be_home_media_from_elementor() {
 }
 
 /**
- * Pantalla del panel.
+ * Pestaña «Portada» del Portal del Bingo.
  */
 function blv_be_home_media_render_page() {
 	if ( ! current_user_can( BLV_BE_HOME_MEDIA_CAP ) ) {
@@ -251,31 +219,9 @@ function blv_be_home_media_render_page() {
 	}
 
 	$poster_url = $data['poster_id'] ? wp_get_attachment_image_url( $data['poster_id'], 'large' ) : '';
-	$home_url   = home_url( '/' );
-	$saved      = isset( $_GET['blv-saved'] );
 	$updated_by = $data['updated_by'] ? get_userdata( $data['updated_by'] ) : null;
 	?>
-	<div class="blv-hm" data-blv-hm>
-		<header class="blv-hm-head">
-			<div class="blv-hm-head__inner">
-				<div>
-					<h1 class="blv-hm-title"><?php esc_html_e( 'Fotos de la Home', 'bingo-essentials' ); ?></h1>
-					<p class="blv-hm-sub"><?php esc_html_e( 'Cambia el cartel de Partidas especiales y las promociones. Al guardar, la Home se actualiza al momento.', 'bingo-essentials' ); ?></p>
-				</div>
-				<a class="blv-hm-link" href="<?php echo esc_url( $home_url ); ?>" target="_blank" rel="noopener">
-					<?php esc_html_e( 'Ver la Home', 'bingo-essentials' ); ?>
-					<?php echo blv_be_icon( 'arrow-square-out' ); ?>
-				</a>
-			</div>
-		</header>
-
-		<?php if ( $saved ) : ?>
-			<div class="blv-hm-toast" role="status" data-blv-hm-toast>
-				<?php echo blv_be_icon( 'check' ); ?>
-				<span><?php esc_html_e( 'Guardado. La Home ya muestra las nuevas fotos.', 'bingo-essentials' ); ?></span>
-			</div>
-		<?php endif; ?>
-
+	<div data-blv-hm>
 		<form class="blv-hm-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-blv-hm-form>
 			<input type="hidden" name="action" value="blv_save_home_media">
 			<?php wp_nonce_field( 'blv_save_home_media' ); ?>
